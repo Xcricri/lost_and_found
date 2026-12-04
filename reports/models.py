@@ -34,6 +34,9 @@ class Barang(models.Model):
         null=True
     )
 
+    # Status pengembalian barang kepada pemilik
+    sudah_dikembalikan = models.BooleanField(default=False)
+
     # Tanggal laporan dengan mengambil waktu sekarang secara otomatis
     tanggal_laporan = models.DateTimeField(auto_now_add=True)
     
