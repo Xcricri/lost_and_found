@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detail Laporan Barang</title>
+  </head>
+  <body>
+    {% comment %} Header {% endcomment %}
+    <header>
+      <h1>Detail Laporan Barang</h1>
+      {% comment %} Navigasi {% endcomment %}
+      <nav>
+        <ul>
+          <li><a href="{% url 'home' %}">Home</a></li>
+          <li><a href="">About</a></li>
+          <li><a href="">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      {% comment %} Konten utama {% endcomment %}
+      <article>
+        <h2>{{ barang.nama }}</h2>
+
+        {% if barang.gambar %}
+        <img
+          src="{{ barang.gambar.url }}"
+          alt="{{ barang.nama }}"
+          width="300"
+        />
+        {% endif %}
+
+        <p><strong>Deskripsi:</strong> {{ barang.deskripsi }}</p>
+        <p><strong>Lokasi:</strong> {{ barang.lokasi }}</p>
+        <p>
+          <strong>Jenis Laporan:</strong> {{ barang.get_jenis_laporan_display }}
+        </p>
+        <p><strong>Kategori:</strong> {{ barang.get_kategori_display }}</p>
+        <p><strong>Tanggal Laporan:</strong> {{ barang.tanggal_laporan }}</p>
+
+        <a href="{% url 'home' %}">Kembali</a>
+      </article>
+    </main>
+
+    {% comment %} Footer {% endcomment %}
+    <footer>
+      <p>© 2026 Sistem Informasi Barang Hilang Fasilkom</p>
+    </footer>
+  </body>
+</html>

@@ -1,58 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Sistem Informasi Barang Hilang Fasilkom</title>
-    </head>
-    <body>
-        {% comment %} Header {% endcomment %}
-        <header>
-            <h1>Sistem Informasi Barang Hilang Fasilkom</h1>
-            {% comment %} Navigasi {% endcomment %}
-            <nav>
-                <ul>
-                    <li><a href="{% url 'home' %}">Home</a></li>
-                    <li><a href="">About</a></li>
-                    <li><a href="">Contact</a></li>
-                    <li><a href="{% url 'tambah_laporan' %}">Tambah Laporan</a></li>
-                    {% comment %} Filter berdasarkan jenis laporan {% endcomment %}
-                    <li><a href="{% url 'home' %}?jenis_laporan=hilang">Barang Hilang</a></li>
-                    <li>
-                        <a href="{% url 'home' %}?jenis_laporan=ditemukan">Barang Ditemukan</a>
-                    </li>
-                </ul>
-            </nav>
-        </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistem Informasi Barang Hilang Fasilkom</title>
+  </head>
+  <body>
+    {% comment %} Header {% endcomment %}
+    <header>
+      <h1>Sistem Informasi Barang Hilang Fasilkom</h1>
+      {% comment %} Navigasi {% endcomment %}
+      <nav>
+        <ul>
+          {% comment %} Navigasi utama {% endcomment %}
+          <li><a href="{% url 'home' %}">Home</a></li>
+          <li><a href="">About</a></li>
+          <li><a href="">Contact</a></li>
+          <li><a href="{% url 'tambah_laporan' %}">Tambah Laporan</a></li>
+          {% comment %} Filter berdasarkan jenis laporan {% endcomment %}
+          <li>
+            <a href="{% url 'home' %}?jenis_laporan=hilang">Barang Hilang</a>
+          </li>
+          <li>
+            <a href="{% url 'home' %}?jenis_laporan=ditemukan"
+              >Barang Ditemukan</a
+            >
+          </li>
+          {% comment %} Login dan Logut {% endcomment %}
+          <li>
+            <a href="{% url 'login' %}">login</a>
+          </li>
+          <li>
+            <a href="{% url 'logout' %}">Logout</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      {% comment %} Konten utama {% endcomment %}
+      <article>
+        <p>
+          Selamat datang di website Sistem Informasi Barang Hilang Fasilkom!
+        </p>
+      </article>
+      {% comment %} Daftar barang hilang {% endcomment %}
+      <article>
+        {% for item in barang %}
+        <div>
+          <h3>{{ item.nama }}</h3>
+          <p>{{ item.deskripsi }}</p>
+          <p>{{ item.lokasi }}</p>
+          <p>Kategori: {{ item.get_kategori_display }}</p>
+          <p>Jenis Laporan: {{ item.get_jenis_laporan_display }}</p>
+          {% if item.gambar %}
+          <img src="{{ item.gambar.url }}" alt="{{ item.nama }}" />
+          {% endif %} {% if user.is_authenticated and item.pemilik == user %}
+          <a href="{% url 'edit_laporan' item.id %}"> Edit </a>
 
-        <main>
-            {% comment %} Konten utama {% endcomment %}
-            <article>
-                <p>Selamat datang di website Sistem Informasi Barang Hilang Fasilkom!</p>
-            </article>
-            {% comment %} Daftar barang hilang {% endcomment %}
-            <article>
-                {% for item in barang %}
-                    <div>
-                        <h3>{{ item.nama }}</h3>
-                        <p>{{ item.deskripsi }}</p>
-                        <p>{{ item.lokasi }}</p>
-                        <p>Kategori: {{ item.get_kategori_display }}</p>
-                        <p>Jenis Laporan: {{ item.get_jenis_laporan_display }}</p>
+          <form method="POST" action="{% url 'hapus_laporan' item.id %}">
+            {% csrf_token %}
+            <button type="submit">Hapus</button>
+          </form>
 
-                        {% if item.gambar %}
-                            <img src="{{ item.gambar.url }}" alt="{{ item.nama }}">
-                        {% endif %}
-
-                        <a href="{% url 'edit_laporan' item.id %}">Edit</a>
-                    </div>
-                {% endfor %}
-            </article>
-        </main>
-
-        {% comment %} Footer {% endcomment %}
-        <footer>
-            <p>© 2026 Sistem Informasi Barang Hilang Fasilkom</p>
-        </footer>
-    </body>
+          {% endif %}
+          <a href="{% url 'detail_laporan' item.id %}">Detail</a>
+        </div>
+        {% endfor %}
+      </article>
+    </main>
+    {% comment %} Footer {% endcomment %}
+    <footer>
+      <p>© 2026 Sistem Informasi Barang Hilang Fasilkom</p>
+    </footer>
+  </body>
 </html>

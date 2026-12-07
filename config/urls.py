@@ -33,5 +33,5 @@ if settings.DEBUG:
         # Menentukan alamat akses gambar.
         settings.MEDIA_URL,
         # Menentukan lokasi file gambar.
-        document_root=settings.MEDIA_ROOT
+        document_root=settings.MEDIA_ROOT,
     )
