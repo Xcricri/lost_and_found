@@ -1,0 +1,91 @@
+
+{% extends "admin/index.html" %}
+{% load admin_statistics %}
+
+{% block content %}
+
+{% get_admin_statistics as statistik %}
+
+{% if statistik %}
+
+<style>
+    .statistics-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 16px;
+        margin-bottom: 25px;
+    }
+
+    .statistics-card {
+        background-color: var(--body-bg);
+        color: var(--body-fg);
+        border: 1px solid var(--border-color);
+        border-left: 5px solid;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    }
+
+    .statistics-card h3 {
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .statistics-card p {
+        font-size: 32px;
+        font-weight: bold;
+        margin: 12px 0;
+    }
+
+    .total {
+        border-left-color: #2563eb;
+    }
+
+    .hilang {
+        border-left-color: #dc2626;
+    }
+
+    .ditemukan {
+        border-left-color: #d97706;
+    }
+
+    .dikembalikan {
+        border-left-color: #16a34a;
+    }
+</style>
+
+<h2>Statistik Lost and Found</h2>
+
+<div class="statistics-container">
+
+    <div class="statistics-card total">
+        <h3>Total Laporan</h3>
+        <p>{{ statistik.total_laporan }}</p>
+    </div>
+
+    <div class="statistics-card hilang">
+        <h3>Barang Hilang</h3>
+        <p>{{ statistik.total_hilang }}</p>
+    </div>
+
+    <div class="statistics-card ditemukan">
+        <h3>Barang Ditemukan</h3>
+        <p>{{ statistik.total_ditemukan }}</p>
+    </div>
+
+    <div class="statistics-card dikembalikan">
+        <h3>Barang Dikembalikan</h3>
+        <p>{{ statistik.total_dikembalikan|default_if_none:"-" }}</p>
+
+        {% if statistik.total_dikembalikan == None %}
+            <small>Data pengembalian belum tersedia</small>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endif %}
+
+{{ block.super }}
+
+{% endblock %}
