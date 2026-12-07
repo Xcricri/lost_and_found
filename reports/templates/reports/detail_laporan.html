@@ -1,52 +1,70 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Detail Laporan Barang</title>
-  </head>
-  <body>
-    {% comment %} Header {% endcomment %}
-    <header>
-      <h1>Detail Laporan Barang</h1>
-      {% comment %} Navigasi {% endcomment %}
-      <nav>
-        <ul>
-          <li><a href="{% url 'home' %}">Home</a></li>
-          <li><a href="">About</a></li>
-          <li><a href="">Contact</a></li>
-        </ul>
-      </nav>
-    </header>
+{% extends "reports/base.html" %}
 
-    <main>
-      {% comment %} Konten utama {% endcomment %}
-      <article>
-        <h2>{{ barang.nama }}</h2>
+{% block title %}{{ barang.nama }} - Detail Laporan{% endblock %}
 
-        {% if barang.gambar %}
-        <img
-          src="{{ barang.gambar.url }}"
-          alt="{{ barang.nama }}"
-          width="300"
-        />
-        {% endif %}
+{% block content %}
+<div class="max-w-4xl mx-auto">
+  <div class="mb-6">
+    <a href="{% url 'home' %}" class="inline-flex items-center text-sm font-semibold text-slate-600 hover:text-slate-900 transition">&larr; Kembali ke Beranda</a>
+  </div>
 
-        <p><strong>Deskripsi:</strong> {{ barang.deskripsi }}</p>
-        <p><strong>Lokasi:</strong> {{ barang.lokasi }}</p>
-        <p>
-          <strong>Jenis Laporan:</strong> {{ barang.get_jenis_laporan_display }}
-        </p>
-        <p><strong>Kategori:</strong> {{ barang.get_kategori_display }}</p>
-        <p><strong>Tanggal Laporan:</strong> {{ barang.tanggal_laporan }}</p>
+  <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-2">
+    <div class="bg-slate-100 min-h-[280px] flex items-center justify-center p-4">
+      {% if barang.gambar %}
+        <img src="{{ barang.gambar.url }}" alt="{{ barang.nama }}" class="w-full max-h-[420px] object-contain rounded-2xl">
+      {% else %}
+        <span class="text-slate-400 text-sm font-medium">Tidak ada foto terlampir</span>
+      {% endif %}
+    </div>
 
-        <a href="{% url 'home' %}">Kembali</a>
-      </article>
-    </main>
+    <div class="p-6 sm:p-8 flex flex-col justify-between">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span class="px-3 py-1 rounded-full text-xs font-semibold {% if barang.jenis_laporan == 'hilang' %}bg-rose-100 text-rose-700{% else %}bg-emerald-100 text-emerald-700{% endif %}">
+            {{ barang.get_jenis_laporan_display }}
+          </span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+            {{ barang.get_kategori_display }}
+          </span>
+        </div>
 
-    {% comment %} Footer {% endcomment %}
-    <footer>
-      <p>© 2026 Sistem Informasi Barang Hilang Fasilkom</p>
-    </footer>
-  </body>
-</html>
+        <h1 class="text-2xl font-bold text-slate-900 mb-4">{{ barang.nama }}</h1>
+
+        <dl class="grid grid-cols-1 gap-3 bg-slate-50 rounded-2xl p-4 mb-6 text-sm">
+          <div>
+            <dt class="text-slate-400 text-xs">Lokasi</dt>
+            <dd class="font-semibold text-slate-800 mt-0.5">{{ barang.lokasi }}</dd>
+          </div>
+          <div>
+            <dt class="text-slate-400 text-xs">Waktu Laporan</dt>
+            <dd class="font-semibold text-slate-800 mt-0.5">{{ barang.tanggal_laporan|date:"d M Y, H:i" }}</dd>
+          </div>
+          <div>
+            <dt class="text-slate-400 text-xs">Pelapor</dt>
+            <dd class="font-semibold text-slate-800 mt-0.5">
+              {% if barang.pemilik %}
+                {{ barang.pemilik.first_name|default:barang.pemilik.username }}
+              {% else %}
+                Anonim
+              {% endif %}
+            </dd>
+          </div>
+        </dl>
+
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Deskripsi Barang</h2>
+        <p class="text-slate-700 text-sm leading-relaxed whitespace-pre-line">{{ barang.deskripsi }}</p>
+      </div>
+
+      {% if user.is_authenticated and user == barang.pemilik %}
+        <div class="mt-8 pt-5 border-t border-slate-100 flex gap-3">
+          <a href="{% url 'edit_laporan' barang.id %}" class="flex-1 text-center bg-slate-900 hover:bg-blue-600 text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition">Edit Laporan</a>
+          <form method="POST" action="{% url 'hapus_laporan' barang.id %}" class="flex-1" onsubmit="return confirm('Yakin ingin menghapus laporan ini?');">
+            {% csrf_token %}
+            <button type="submit" class="w-full bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 font-semibold text-sm px-4 py-2.5 rounded-xl transition">Hapus</button>
+          </form>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

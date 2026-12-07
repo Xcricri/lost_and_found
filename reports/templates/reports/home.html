@@ -1,99 +1,106 @@
-<!doctype html>
-<html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sistem Informasi Barang Hilang Fasilkom</title>
-  </head>
-  <body>
-    <header>
-      <h1>Sistem Informasi Barang Hilang Fasilkom</h1>
-      <nav>
-        <ul>
-          <li><a href="{% url 'home' %}">Home</a></li>
-          <li><a href="">About</a></li>
-          <li><a href="">Contact</a></li>
-          <li><a href="{% url 'tambah_laporan' %}">Tambah Laporan</a></li>
-          <li>
-            <a href="{% url 'home' %}?jenis_laporan=hilang">Barang Hilang</a>
-          </li>
-          <li>
-            <a href="{% url 'home' %}?jenis_laporan=ditemukan">Barang Ditemukan</a>
-          </li>
-          <li>
-            <a href="{% url 'login' %}">Login</a>
-          </li>
-          <li>
-            <a href="{% url 'logout' %}">Logout</a>
-          </li>
-        </ul>
-      </nav>
-    </header>
+{% extends "reports/base.html" %}
 
-    <main>
-      <article>
-        <p>
-          Selamat datang di website Sistem Informasi Barang Hilang Fasilkom!
-        </p>
+{% block title %}Beranda - Lost & Found Fasilkom{% endblock %}
 
-        <!-- Fitur Search + Filter Kategori Barang -->
-        <form method="GET" action="{% url 'home' %}">
-          {% if selected_jenis %}
-            <input type="hidden" name="jenis_laporan" value="{{ selected_jenis }}" />
-          {% endif %}
+{% block content %}
+<section class="bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900 rounded-3xl p-6 sm:p-9 text-white mb-8 shadow-sm">
+  <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+    <div class="max-w-2xl">
+      <span class="inline-block text-xs font-semibold uppercase tracking-wider bg-white/10 text-blue-200 px-3 py-1 rounded-full mb-3">Portal Barang Hilang &amp; Temuan</span>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Kehilangan atau menemukan barang di Fasilkom?</h1>
+      <p class="text-slate-300 mt-2 text-sm sm:text-base leading-relaxed">Cari berdasarkan nama, lokasi kejadian, atau saring berdasarkan kategori dan jenis laporan di bawah ini.</p>
+    </div>
+    {% if user.is_authenticated %}
+      <a href="{% url 'tambah_laporan' %}" class="inline-flex items-center justify-center bg-blue-500 hover:bg-blue-400 text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-sm transition shrink-0">+ Tambah Laporan</a>
+    {% else %}
+      <a href="{% url 'login' %}" class="inline-flex items-center justify-center bg-white text-slate-900 hover:bg-slate-100 font-semibold text-sm px-5 py-3 rounded-xl shadow-sm transition shrink-0">Login untuk Melapor</a>
+    {% endif %}
+  </div>
+</section>
 
-          <input
-            type="text"
-            name="q"
-            value="{{ search_query }}"
-            placeholder="Cari nama, deskripsi, atau lokasi barang..."
-          />
+<section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-6 shadow-sm space-y-4">
+  <div class="flex flex-wrap items-center gap-2">
+    <a href="{% url 'home' %}?q={{ search_query|urlencode }}&kategori={{ selected_kategori|urlencode }}" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition {% if not selected_jenis %}bg-slate-900 text-white{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">Semua</a>
+    <a href="{% url 'home' %}?jenis_laporan=hilang&q={{ search_query|urlencode }}&kategori={{ selected_kategori|urlencode }}" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition {% if selected_jenis == 'hilang' %}bg-rose-600 text-white{% else %}bg-rose-50 text-rose-700 hover:bg-rose-100{% endif %}">Barang Hilang</a>
+    <a href="{% url 'home' %}?jenis_laporan=ditemukan&q={{ search_query|urlencode }}&kategori={{ selected_kategori|urlencode }}" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition {% if selected_jenis == 'ditemukan' %}bg-emerald-600 text-white{% else %}bg-emerald-50 text-emerald-700 hover:bg-emerald-100{% endif %}">Barang Ditemukan</a>
+  </div>
 
-          <select name="kategori">
-            <option value="">Semua Kategori</option>
-            {% for value, label in categories %}
-              <option value="{{ value }}" {% if selected_kategori == value %}selected{% endif %}>
-                {{ label }}
-              </option>
-            {% endfor %}
-          </select>
+  <form method="GET" action="{% url 'home' %}" class="grid grid-cols-1 md:grid-cols-12 gap-3">
+    {% if selected_jenis %}
+      <input type="hidden" name="jenis_laporan" value="{{ selected_jenis }}">
+    {% endif %}
 
-          <button type="submit">Cari &amp; Filter</button>
+    <div class="md:col-span-6">
+      <input type="text" name="q" value="{{ search_query }}" placeholder="Cari nama barang, deskripsi, atau lokasi..." class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+    </div>
 
-          {% if search_query or selected_kategori %}
-            <a href="{% url 'home' %}">Reset</a>
-          {% endif %}
-        </form>
-      </article>
-
-      <article>
-        {% for item in barang %}
-          <div>
-            <h3>{{ item.nama }}</h3>
-            <p>{{ item.deskripsi }}</p>
-            <p>{{ item.lokasi }}</p>
-            <p>Kategori: {{ item.get_kategori_display }}</p>
-            <p>Jenis Laporan: {{ item.get_jenis_laporan_display }}</p>
-            {% if item.gambar %}
-              <img src="{{ item.gambar.url }}" alt="{{ item.nama }}" width="200" />
-            {% endif %}
-            {% if user.is_authenticated and item.pemilik == user %}
-              <a href="{% url 'edit_laporan' item.id %}">Edit</a>
-              <form method="POST" action="{% url 'hapus_laporan' item.id %}">
-                {% csrf_token %}
-                <button type="submit">Hapus</button>
-              </form>
-            {% endif %}
-            <a href="{% url 'detail_laporan' item.id %}">Detail</a>
-          </div>
-        {% empty %}
-          <p>Tidak ada barang yang cocok dengan filter atau pencarianmu.</p>
+    <div class="md:col-span-3">
+      <select name="kategori" class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+        <option value="">Semua Kategori</option>
+        {% for value, label in categories %}
+          <option value="{{ value }}" {% if selected_kategori == value %}selected{% endif %}>{{ label }}</option>
         {% endfor %}
-      </article>
-    </main>
+      </select>
+    </div>
 
-    <footer>
-      <p>© 2026 Sistem Informasi Barang Hilang Fasilkom</p>
-    </footer>
-  </body>
-</html>
+    <div class="md:col-span-3 flex gap-2">
+      <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition">Cari &amp; Filter</button>
+      {% if search_query or selected_kategori or selected_jenis %}
+        <a href="{% url 'home' %}" class="inline-flex items-center justify-center bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm px-3.5 py-2.5 rounded-xl transition">Reset</a>
+      {% endif %}
+    </div>
+  </form>
+</section>
+
+<div class="flex items-center justify-between mb-4">
+  <p class="text-sm text-slate-600">Menampilkan <span class="font-bold text-slate-900">{{ total_hasil }}</span> laporan barang</p>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+  {% for item in barang %}
+    <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+      <div class="h-48 bg-slate-100 relative overflow-hidden">
+        {% if item.gambar %}
+          <img src="{{ item.gambar.url }}" alt="{{ item.nama }}" class="w-full h-full object-cover">
+        {% else %}
+          <div class="w-full h-full flex items-center justify-center text-slate-400 text-xs font-medium">Tidak ada foto</div>
+        {% endif %}
+
+        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-xs font-semibold shadow-sm {% if item.jenis_laporan == 'hilang' %}bg-rose-600 text-white{% else %}bg-emerald-600 text-white{% endif %}">
+          {{ item.get_jenis_laporan_display }}
+        </span>
+        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/95 text-slate-700 shadow-sm">
+          {{ item.get_kategori_display }}
+        </span>
+      </div>
+
+      <div class="p-5 flex-1 flex flex-col">
+        <p class="text-xs text-slate-400 mb-1">{{ item.tanggal_laporan|date:"d M Y, H:i" }}</p>
+        <h2 class="text-lg font-bold text-slate-900 mb-1 truncate">{{ item.nama }}</h2>
+        <p class="text-xs text-slate-500 mb-3">Lokasi: <span class="font-semibold text-slate-700">{{ item.lokasi }}</span></p>
+        <p class="text-sm text-slate-600 mb-5 flex-1">{{ item.deskripsi|truncatewords:16 }}</p>
+
+        <div class="flex items-center gap-2 pt-3 border-t border-slate-100">
+          <a href="{% url 'detail_laporan' item.id %}" class="flex-1 text-center bg-slate-900 hover:bg-blue-600 text-white text-xs font-semibold py-2.5 rounded-xl transition">Lihat Detail</a>
+
+          {% if user.is_authenticated and user == item.pemilik %}
+            <a href="{% url 'edit_laporan' item.id %}" class="px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-200 transition">Edit</a>
+            <form method="POST" action="{% url 'hapus_laporan' item.id %}" onsubmit="return confirm('Yakin ingin menghapus laporan ini?');">
+              {% csrf_token %}
+              <button type="submit" class="px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-rose-600 hover:bg-rose-50 hover:border-rose-200 transition">Hapus</button>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+  {% empty %}
+    <div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-12 text-center">
+      <p class="text-slate-800 font-bold text-base">Laporan tidak ditemukan</p>
+      <p class="text-slate-500 text-sm mt-1">Coba gunakan kata kunci lain atau reset filter yang sedang aktif.</p>
+      {% if search_query or selected_kategori or selected_jenis %}
+        <a href="{% url 'home' %}" class="inline-block mt-4 bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition">Tampilkan Semua</a>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}
