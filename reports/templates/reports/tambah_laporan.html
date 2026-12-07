@@ -18,27 +18,22 @@
                 </ul>
             </nav>
         </header>
-
-        <main>     
+        <main>
             {% comment %} Form untuk menambah laporan {% endcomment %}
             <div>
-                <form method="POST" enctype="multipart/form-data">
+                <form method="post" enctype="multipart/form-data">
                     {% comment %} Token CSRF untuk keamanan supaya 
-                        form bisa dikirim dengan aman {% endcomment %} 
+                    form bisa dikirim dengan aman {% endcomment %}
                     {% csrf_token %}
-                    
                     {% comment %} Input untuk nama barang {% endcomment %}
                     <label for="nama">Nama Barang:</label>
                     <input type="text" name="nama" required />
-
                     {% comment %} Input untuk deskripsi barang {% endcomment %}
                     <label for="deskripsi">Deskripsi:</label>
                     <textarea id="deskripsi" name="deskripsi"></textarea>
-
                     {% comment %} Input untuk lokasi barang {% endcomment %}
                     <label for="lokasi">Lokasi:</label>
                     <input type="text" name="lokasi" required />
-
                     {% comment %} Input untuk jenis laporan barang {% endcomment %}
                     <label for="jenis_laporan">Jenis Laporan:</label>
                     <select id="jenis_laporan" name="jenis_laporan">
@@ -46,7 +41,6 @@
                         <option value="hilang">Hilang</option>
                         <option value="ditemukan">Ditemukan</option>
                     </select>
-
                     {% comment %} Input untuk kategori barang {% endcomment %}
                     <label for="kategori">Kategori:</label>
                     <select id="kategori" name="kategori">
@@ -57,17 +51,14 @@
                         <option value="dokumen">Dokumen</option>
                         <option value="lainnya">Lainnya</option>
                     </select>
-
                     {% comment %} Input untuk upload gambar {% endcomment %}
                     <label for="gambar">Gambar:</label>
                     <input type="file" id="gambar" name="gambar" accept="image/*" />
-
                     {% comment %} Tombol untuk mengirim form {% endcomment %}
                     <button type="submit">Kirim</button>
                 </form>
             </div>
         </main>
-
         {% comment %} Footer {% endcomment %}
         <footer>
             <p>© 2026 Sistem Informasi Barang Hilang Fasilkom</p>

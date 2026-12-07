@@ -1,3 +1,4 @@
+from django.contrib.auth.models import User
 from django.db import models
 
 
@@ -22,18 +23,24 @@ class Barang(models.Model):
         ("tumbler", "Tumbler"),
         ("buku", "Buku"),
         ("dokumen", "Dokumen"),
-        ("lainnya", "Lainnya")
+        ("lainnya", "Lainnya"),
     ]
 
-    kategori = models.CharField(max_length=20, choices=CATEGORY_CHOICES, default="lainnya")
+    kategori = models.CharField(
+        max_length=20, choices=CATEGORY_CHOICES, default="lainnya"
+    )
 
     # Gambar
-    gambar = models.ImageField(
-        upload_to = 'gambar_barang/',
-        blank=True,
-        null=True
-    )
+    gambar = models.ImageField(upload_to="gambar_barang/", blank=True, null=True)
 
     # Tanggal laporan dengan mengambil waktu sekarang secara otomatis
     tanggal_laporan = models.DateTimeField(auto_now_add=True)
-    
+
+    # Relasi model Barang dengan model User
+    pemilik = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="laporan_barang",
+    )

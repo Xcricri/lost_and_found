@@ -11,6 +11,24 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 from pathlib import Path
+import urllib.parse
+import urllib.request
+from cas import CASClientV2
+
+
+def _patched_get_verification_response(self, ticket):
+    params = {"ticket": ticket, "service": self.service_url}
+    url = (
+        urllib.parse.urljoin(self.server_url, "serviceValidate")
+        + "?"
+        + urllib.parse.urlencode(params)
+    )
+    req = urllib.request.Request(url, headers={"User-Agent": "curl/8.0"})
+    with urllib.request.urlopen(req) as page:
+        return page.read()
+
+
+CASClientV2.get_verification_response = _patched_get_verification_response
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -127,3 +145,6 @@ MEDIA_URL = "/media/"
 
 # Lokasi folder penyimpanan file media di komputer.
 MEDIA_ROOT = BASE_DIR / "media"
+
+SSO_UI_URL = "https://sso.ui.ac.id/cas2/"
+SSO_UI_FORCE_SERVICE_HTTPS = False

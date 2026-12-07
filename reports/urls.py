@@ -4,7 +4,15 @@ from . import views
 urlpatterns = [
     path("", views.home, name="home"),
     # URL untuk menambah laporan barang
-    path("tambah/", views.tambahlaporan, name="tambah_laporan"),
+    path("tambah/", views.tambah_laporan, name="tambah_laporan"),
     # URL untuk mengedit laporan barang
-    path("edit/<int:id>/", views.editlaporan, name="edit_laporan"),
+    path("edit/<int:id>/", views.edit_laporan, name="edit_laporan"),
+    # URL untuk menghapus laporan barang
+    path("delete/<int:id>/", views.hapus_laporan, name="hapus_laporan"),
+    # URL untuk melihat detail laporan
+    path("detail/<int:id>/", views.detail_laporan, name="detail_laporan"),
+    # URL untuk login
+    path("login/", views.login, name="login"),
+    # URL untuk logout
+    path("logout/", views.logout, name="logout"),
 ]
