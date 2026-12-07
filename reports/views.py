@@ -9,15 +9,20 @@ from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
 
 
-# View halaman utama (Backend Search)
+# View halaman utama (Backend Search + Filter Kategori)
 def home(request):
     jenis_laporan = request.GET.get("jenis_laporan", "").strip()
+    kategori = request.GET.get("kategori", "").strip()
     query = request.GET.get("q", "").strip()
 
     barang = Barang.objects.all().order_by("-tanggal_laporan")
 
     if jenis_laporan in ["hilang", "ditemukan"]:
         barang = barang.filter(jenis_laporan=jenis_laporan)
+
+    valid_kategori = [choice[0] for choice in Barang.CATEGORY_CHOICES]
+    if kategori in valid_kategori:
+        barang = barang.filter(kategori=kategori)
 
     if query:
         barang = barang.filter(
@@ -28,7 +33,9 @@ def home(request):
 
     context = {
         "barang": barang,
+        "categories": Barang.CATEGORY_CHOICES,
         "selected_jenis": jenis_laporan,
+        "selected_kategori": kategori,
         "search_query": query,
         "total_hasil": barang.count(),
     }
@@ -58,7 +65,11 @@ def tambah_laporan(request):
 
         return redirect("home")
 
-    return render(request, "reports/tambah_laporan.html")
+    return render(
+        request,
+        "reports/tambah_laporan.html",
+        {"categories": Barang.CATEGORY_CHOICES},
+    )
 
 
 @login_required
@@ -79,7 +90,14 @@ def edit_laporan(request, id):
         barang.save()
         return redirect("home")
 
-    return render(request, "reports/edit_laporan.html", {"barang": barang})
+    return render(
+        request,
+        "reports/edit_laporan.html",
+        {
+            "barang": barang,
+            "categories": Barang.CATEGORY_CHOICES,
+        },
+    )
 
 
 @login_required
