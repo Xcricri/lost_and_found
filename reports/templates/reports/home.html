@@ -36,19 +36,31 @@
           Selamat datang di website Sistem Informasi Barang Hilang Fasilkom!
         </p>
 
-        <!-- Fitur Search Barang -->
+        <!-- Fitur Search + Filter Kategori Barang -->
         <form method="GET" action="{% url 'home' %}">
           {% if selected_jenis %}
             <input type="hidden" name="jenis_laporan" value="{{ selected_jenis }}" />
           {% endif %}
+
           <input
             type="text"
             name="q"
             value="{{ search_query }}"
             placeholder="Cari nama, deskripsi, atau lokasi barang..."
           />
-          <button type="submit">Cari</button>
-          {% if search_query %}
+
+          <select name="kategori">
+            <option value="">Semua Kategori</option>
+            {% for value, label in categories %}
+              <option value="{{ value }}" {% if selected_kategori == value %}selected{% endif %}>
+                {{ label }}
+              </option>
+            {% endfor %}
+          </select>
+
+          <button type="submit">Cari &amp; Filter</button>
+
+          {% if search_query or selected_kategori %}
             <a href="{% url 'home' %}">Reset</a>
           {% endif %}
         </form>
@@ -75,7 +87,7 @@
             <a href="{% url 'detail_laporan' item.id %}">Detail</a>
           </div>
         {% empty %}
-          <p>Tidak ada barang yang cocok dengan pencarianmu.</p>
+          <p>Tidak ada barang yang cocok dengan filter atau pencarianmu.</p>
         {% endfor %}
       </article>
     </main>
