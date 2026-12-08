@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Lost & Found Fasilkom{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Fallback CSS agar UI modern tetap tampil walau CDN lambat/offline */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { text-decoration: none; color: inherit; }
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    header > div {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header nav { display: flex; align-items: center; gap: 16px; }
+    main {
+      flex: 1;
+      max-width: 1152px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 32px 20px;
+    }
+    footer {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 48px;
+      padding: 20px;
+      text-align: center;
+      font-size: 13px;
+      color: #64748b;
+    }
+    /* Hero & Card Sections */
+    section {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    section:first-of-type {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #ffffff;
+      border: none;
+    }
+    section:first-of-type h1 { font-size: 26px; font-weight: 700; margin: 8px 0; }
+    section:first-of-type p { color: #cbd5e1; font-size: 14px; }
+    /* Filter & Form */
+    form { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    input[type="text"], select, textarea {
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 14px;
+      background: #f8fafc;
+      min-width: 220px;
+      flex: 1;
+    }
+    button, .bg-blue-600, .bg-slate-900, .bg-blue-500 {
+      background: #2563eb;
+      color: #ffffff !important;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-block;
+    }
+    button:hover { background: #1d4ed8; }
+    /* Grid & Kartu Barang */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 16px;
+    }
+    article {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+    article img { width: 100%; height: 190px; object-fit: cover; display: block; }
+    article > div:last-child { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    article h2 { font-size: 18px; font-weight: 700; color: #0f172a; }
+    .bg-rose-600 { background: #e11d48; color: #fff; padding: 4px 10px; border-radius: 999px; font-size: 12px; }
+    .bg-emerald-600 { background: #059669; color: #fff; padding: 4px 10px; border-radius: 999px; font-size: 12px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+  <header class="bg-white/90 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="{% url 'home' %}" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center text-sm font-bold tracking-tight">LF</span>
+        <div>
+          <span class="font-bold text-slate-900 text-base block leading-none">Lost &amp; Found</span>
+          <span class="text-[11px] text-slate-500">Fasilkom UI</span>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-3 sm:gap-5">
+        <a href="{% url 'home' %}" class="text-sm font-medium text-slate-600 hover:text-slate-900 transition">Beranda</a>
+
+        {% if user.is_authenticated %}
+          <a href="{% url 'tambah_laporan' %}" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-3.5 py-2 rounded-xl shadow-sm transition">+ Buat Laporan</a>
+          <span class="hidden md:inline text-sm font-medium text-slate-600 border-l border-slate-200 pl-4">{{ user.first_name|default:user.username }}</span>
+          <a href="{% url 'logout' %}" class="text-sm font-semibold text-rose-600 hover:text-rose-700 transition">Logout</a>
+        {% else %}
+          <a href="{% url 'login' %}" class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2 rounded-xl shadow-sm transition">Login SSO</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>&copy; 2026 Sistem Informasi Barang Hilang Fasilkom UI</p>
+      <p class="text-slate-400">Membantu civitas akademika menemukan kembali barang berharga.</p>
+    </div>
+  </footer>
+</body>
+</html>
