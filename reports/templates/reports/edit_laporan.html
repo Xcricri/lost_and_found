@@ -1,69 +1,104 @@
 {% extends "reports/base.html" %}
-
 {% block title %}Edit Laporan - {{ barang.nama }}{% endblock %}
-
 {% block content %}
-<div class="max-w-2xl mx-auto">
-  <div class="mb-6">
-    <a href="{% url 'home' %}" class="text-sm font-semibold text-slate-600 hover:text-slate-900 transition">&larr; Kembali ke Beranda</a>
-    <h1 class="text-2xl font-bold text-slate-900 mt-2">Edit Laporan Barang</h1>
-    <p class="text-sm text-slate-500 mt-1">Perbarui detail informasi barang di bawah ini.</p>
-  </div>
-
-  <form method="POST" enctype="multipart/form-data" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
-    {% csrf_token %}
-
-    <div>
-      <label for="nama" class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Barang</label>
-      <input type="text" id="nama" name="nama" value="{{ barang.nama }}" required class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      <div>
-        <label for="jenis_laporan" class="block text-sm font-semibold text-slate-700 mb-1.5">Jenis Laporan</label>
-        <select id="jenis_laporan" name="jenis_laporan" required class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
-          <option value="hilang" {% if barang.jenis_laporan == "hilang" %}selected{% endif %}>Hilang</option>
-          <option value="ditemukan" {% if barang.jenis_laporan == "ditemukan" %}selected{% endif %}>Ditemukan</option>
-        </select>
-      </div>
-
-      <div>
-        <label for="kategori" class="block text-sm font-semibold text-slate-700 mb-1.5">Kategori</label>
-        <select id="kategori" name="kategori" required class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
-          <option value="elektronik" {% if barang.kategori == "elektronik" %}selected{% endif %}>Elektronik</option>
-          <option value="tumbler" {% if barang.kategori == "tumbler" %}selected{% endif %}>Tumbler</option>
-          <option value="buku" {% if barang.kategori == "buku" %}selected{% endif %}>Buku</option>
-          <option value="dokumen" {% if barang.kategori == "dokumen" %}selected{% endif %}>Dokumen</option>
-          <option value="lainnya" {% if barang.kategori == "lainnya" %}selected{% endif %}>Lainnya</option>
-        </select>
-      </div>
-    </div>
-
-    <div>
-      <label for="lokasi" class="block text-sm font-semibold text-slate-700 mb-1.5">Lokasi</label>
-      <input type="text" id="lokasi" name="lokasi" value="{{ barang.lokasi }}" required class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
-    </div>
-
-    <div>
-      <label for="deskripsi" class="block text-sm font-semibold text-slate-700 mb-1.5">Deskripsi</label>
-      <textarea id="deskripsi" name="deskripsi" rows="4" required class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition">{{ barang.deskripsi }}</textarea>
-    </div>
-
-    <div>
-      <label for="gambar" class="block text-sm font-semibold text-slate-700 mb-1.5">Ganti Foto Barang (Opsional)</label>
-      <input type="file" id="gambar" name="gambar" accept="image/*" class="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200 cursor-pointer">
-      {% if barang.gambar %}
-        <div class="mt-3">
-          <p class="text-xs text-slate-500 mb-1.5">Foto saat ini:</p>
-          <img src="{{ barang.gambar.url }}" alt="{{ barang.nama }}" class="max-h-48 rounded-2xl border border-slate-200 object-cover">
+    <div class="max-w-2xl mx-auto">
+        <div class="mb-6">
+            <a href="{% url 'home' %}"
+                class="text-sm font-semibold text-slate-600 hover:text-slate-900 transition">← Kembali ke Beranda</a>
+            <h1 class="text-2xl font-bold text-slate-900 mt-2">Edit Laporan Barang</h1>
+            <p class="text-sm text-slate-500 mt-1">Perbarui detail informasi barang di bawah ini.</p>
         </div>
-      {% endif %}
+        <form method="post"
+                enctype="multipart/form-data"
+                class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+            {% csrf_token %}
+            <div>
+                <label for="nama" class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Barang</label>
+                <input type="text"
+                        id="nama"
+                        name="nama"
+                        value="{{ barang.nama }}"
+                        required
+                        class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="jenis_laporan"
+                            class="block text-sm font-semibold text-slate-700 mb-1.5">Jenis Laporan</label>
+                    <select id="jenis_laporan"
+                            name="jenis_laporan"
+                            required
+                            class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                        <option value="hilang"
+                                {% if barang.jenis_laporan == "hilang" %}selected{% endif %}>Hilang</option>
+                        <option value="ditemukan"
+                                {% if barang.jenis_laporan == "ditemukan" %}selected{% endif %}>Ditemukan</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="kategori"
+                            class="block text-sm font-semibold text-slate-700 mb-1.5">Kategori</label>
+                    <select id="kategori"
+                            name="kategori"
+                            required
+                            class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                        <option value="elektronik"
+                                {% if barang.kategori == "elektronik" %}selected{% endif %}>Elektronik</option>
+                        <option value="tumbler"
+                                {% if barang.kategori == "tumbler" %}selected{% endif %}>Tumbler</option>
+                        <option value="buku" {% if barang.kategori == "buku" %}selected{% endif %}>Buku</option>
+                        <option value="dokumen"
+                                {% if barang.kategori == "dokumen" %}selected{% endif %}>Dokumen</option>
+                        <option value="lainnya"
+                                {% if barang.kategori == "lainnya" %}selected{% endif %}>Lainnya</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <label for="lokasi"
+                        class="block text-sm font-semibold text-slate-700 mb-1.5">Lokasi</label>
+                <input type="text"
+                        id="lokasi"
+                        name="lokasi"
+                        value="{{ barang.lokasi }}"
+                        required
+                        class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+            </div>
+            <div>
+                <label for="deskripsi"
+                        class="block text-sm font-semibold text-slate-700 mb-1.5">Deskripsi</label>
+                <textarea id="deskripsi"
+                            name="deskripsi"
+                            rows="4"
+                            required
+                            class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition">{{ barang.deskripsi }}
+                </textarea>
+            </div>
+            <div>
+                <label for="gambar"
+                        class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        Ganti Foto Barang (Opsional)
+                </label>
+                <input type="file"
+                        id="gambar"
+                        name="gambar"
+                        accept="image/*"
+                        class="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200 cursor-pointer">
+                {% if barang.gambar %}
+                    <div class="mt-3">
+                        <p class="text-xs text-slate-500 mb-1.5">Foto saat ini:</p>
+                        <img src="{{ barang.gambar.url }}"
+                                alt="{{ barang.nama }}"
+                                class="max-h-48 rounded-2xl border border-slate-200 object-cover">
+                    </div>
+                {% endif %}
+            </div>
+            <div class="pt-3 flex items-center justify-end gap-3">
+                <a href="{% url 'home' %}"
+                    class="px-5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition">Batal</a>
+                <button type="submit"
+                        class="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold shadow-sm transition">Simpan Perubahan</button>
+            </div>
+        </form>
     </div>
-
-    <div class="pt-3 flex items-center justify-end gap-3">
-      <a href="{% url 'home' %}" class="px-5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition">Batal</a>
-      <button type="submit" class="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold shadow-sm transition">Simpan Perubahan</button>
-    </div>
-  </form>
-</div>
 {% endblock %}
