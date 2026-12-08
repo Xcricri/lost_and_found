@@ -11,6 +11,14 @@ urlpatterns = [
     path("delete/<int:id>/", views.hapus_laporan, name="hapus_laporan"),
     # URL untuk melihat detail laporan
     path("detail/<int:id>/", views.detail_laporan, name="detail_laporan"),
+    # URL untuk mengajukan klaim
+    path("klaim/<int:id>/", views.ajukan_klaim, name="ajukan_klaim"),
+    # URL untuk melihat riwayat klaim
+    path("riwayat-klaim/", views.riwayat_klaim, name="riwayat_klaim"),
+    # URL untuk melihat notifikasi
+    path("notifikasi/",views.daftar_notifikasi,name="daftar_notifikasi"),
+    # URL untuk menandai notifikasi sebagai sudah dibaca
+    path("notifikasi/<int:id>/dibaca/",views.tandai_notifikasi_dibaca,name="tandai_notifikasi_dibaca"),
     # URL untuk login
     path("login/", views.login, name="login"),
     # URL untuk logout

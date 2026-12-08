@@ -80,6 +80,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                'reports.context_processors.jumlah_notifikasi',
             ],
         },
     },
@@ -145,6 +146,11 @@ MEDIA_URL = "/media/"
 
 # Lokasi folder penyimpanan file media di komputer.
 MEDIA_ROOT = BASE_DIR / "media"
+
+# Authentication Settings
+LOGIN_URL = '/login/'
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/'
 
 SSO_UI_URL = "https://sso.ui.ac.id/cas2/"
 SSO_UI_FORCE_SERVICE_HTTPS = False

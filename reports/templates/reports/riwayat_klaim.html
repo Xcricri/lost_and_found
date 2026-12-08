@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Riwayat Klaim</title>
+    </head>
+    <body>
+        {% comment %} Header {% endcomment %}
+        <header>
+            <h1>Sistem Informasi Barang Hilang Fasilkom</h1>
+            {% comment %} Navigasi {% endcomment %}
+            <nav>
+                <ul>
+                    {% comment %} Navigasi utama {% endcomment %}
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="">About</a></li>
+                    <li><a href="">Contact</a></li>
+                    <li><a href="{% url 'tambah_laporan' %}">Tambah Laporan</a></li>
+                    {% comment %} Filter berdasarkan jenis laporan {% endcomment %}
+                    <li>
+                        <a href="{% url 'home' %}?jenis_laporan=hilang">Barang Hilang</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'home' %}?jenis_laporan=ditemukan">Barang Ditemukan</a>
+                    </li>
+                    <li>
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'riwayat_klaim' %}">Riwayat Klaim</a>
+                        {% endif %}
+                    </li>
+                    <li>
+                        {% if user.is_authenticated %}
+                        <a href="{% url 'daftar_notifikasi' %}">
+                            Notifikasi
+
+                            {% if jumlah_notifikasi_belum_dibaca > 0 %}
+                                <span>
+                                    {{ jumlah_notifikasi_belum_dibaca }}
+                                </span>
+                            {% endif %}
+                        </a>
+                    {% endif %}
+                    </li>
+                    {% comment %} Login dan Logut {% endcomment %}
+                    <li>
+                        <a href="{% url 'login' %}">login</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'logout' %}">Logout</a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+        <main>
+            <article>
+                {% if daftar_klaim %}
+                    {% for klaim in daftar_klaim %}
+                        <div>
+                            <h2>{{ klaim.barang.nama }}</h2>
+                            <p>Alasan klaim: {{ klaim.alasan }}</p>
+                            <p>Tanggal pengajuan: {{ klaim.tanggal_klaim }}</p>
+                            <p>Status: {{ klaim.get_status_display }}</p>
+                            <img src="{{ klaim.get_bukti_kepemilikan_url }}" alt="Bukti Kepemilikan">
+                            <a href="{% url 'detail_laporan' klaim.barang.id %}">Lihat Detail Barang</a>
+                        </div>
+                        <hr />
+                    {% endfor %}
+                {% else %}
+                    <p>Belum ada pengajuan klaim.</p>
+                {% endif %}
+            </article>
+        </main>
+        {% comment %} Footer {% endcomment %}
+        <footer>
+            <p>© 2026 Sistem Informasi Barang Hilang Fasilkom</p>
+        </footer>
+    </body>
+</html>

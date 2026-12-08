@@ -23,7 +23,7 @@ from django.conf.urls.static import static
 urlpatterns = [
     path("admin/", admin.site.urls),
     # URL untuk aplikasi reports
-    path("reports/", include("reports.urls")),
+    path("", include("reports.urls")),
 ]
 
 # Tambahkan URL untuk file media saat dalam mode debug
