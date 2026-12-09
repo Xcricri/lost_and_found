@@ -49,6 +49,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    "jazzmin",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -152,5 +153,25 @@ LOGIN_URL = '/login/'
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/'
 
+# Settings for SSO (Single Sign-On)
 SSO_UI_URL = "https://sso.ui.ac.id/cas2/"
 SSO_UI_FORCE_SERVICE_HTTPS = False
+
+# Jazzmin Settings
+JAZZMIN_SETTINGS = {
+    "site_title": "Lost & Found Admin",
+    "site_header": "Lost & Found Fasilkom",
+    "site_brand": "Lost & Found",
+
+    "welcome_sign": "Selamat Datang di Dashboard Admin",
+
+    "copyright": "Lost & Found Fasilkom",
+
+    "show_sidebar": True,
+    "navigation_expanded": True,
+
+    "icons": {
+        "reports": "fas fa-box",
+        "auth": "fas fa-users",
+    },
+}

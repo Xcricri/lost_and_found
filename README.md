@@ -1,17 +1,43 @@
 # Project Title
 
-Sistem informasi barang hilang Fasilkom
+Sistem Informasi Barang Hilang Fasilkom
+
+## Description
+
+Sistem Informasi Barang Hilang Fasilkom merupakan aplikasi berbasis web yang dikembangkan untuk membantu mahasiswa Fasilkom dalam melaporkan, mencari, dan mengklaim barang hilang maupun barang yang ditemukan di lingkungan fakultas.
+
+## Features
+
+- Tambah laporan barang hilang & ditemukan
+- Pencarian barang
+- Pengelolaan laporan
+- Notifikasi klaim
+- Dashboard administrasi untuk pengelolaan data barang.
 
 ## Table of Contents
 
-- [Tech Stack](#techstack)
+- [Tech Stack](#tech-stack)
+- [Folder structure](#folder-structure)
 - [Installation](#installation)
+- [Requirements](#requirements)
 - [Usage](#usage)
 - [Contributing](#contributing)
+- [Authors](#authors) 
 
 ## Tech Stack
 
-- Django
+- Python 3.14
+- Django 5.2.19
+- SQLite
+- HTML
+- Tailwind CSS
+- JavaScript
+
+## Folder structure
+Struktur projek lebih lanjut dapat dilihat di [struktur_projek.md](struktur_projek.md)
+
+## Requirements
+Depedensi atau library yang dipakai di projek ini dapat dilihat di [requirements.txt](requirements.txt)
 
 ## Installation
 
@@ -45,18 +71,36 @@ jika menggunakan git bash:
  source .venv/Scripts/activate
 ```
 
-5. Install Django versi :
+5. Install Django:
 
 ```bash
  python -m pip install Django==5.2.19
 ```
 
+6. Menginstall seluruh dependency:
+```bash
+ python -m pip install -r requirements.txt
+```
+
+
 ## Usage
 
-Untuk menjalankan project gunakan command:
+1. Jalankan migrasi database:
+
+```bash
+python manage.py migrate
+```
+
+2. Untuk menjalankan project gunakan command:
 
 ```bash
  py manage.py runserver
+```
+
+3. lalu akses alamat url:
+
+```bash
+ http://127.0.0.1:8000/
 ```
 
 ## Contributing
@@ -66,3 +110,9 @@ Untuk menjalankan project gunakan command:
 3. Lakukan perubahan pada project.
 4. Push branch anda: `git push origin feature-name`.
 5. Buat pull request.
+
+## Authors
+
+- Fahcri Muhammad Nur Ilham
+- Muhammad Abiem Ardi Saputra
+- Tsaqiff
