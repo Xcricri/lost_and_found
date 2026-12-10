@@ -113,6 +113,6 @@ python manage.py migrate
 
 ## Authors
 
-- Fahcri Muhammad Nur Ilham
-- Muhammad Abiem Ardi Saputra
-- Tsaqiff
+- Fahcri Muhammad Nur Ilham - 2606748231
+- Muhammad Abiem Ardi Saputra - 2606806603
+- Tsaqiff Taqiyuddin Harijadi 2606806931
