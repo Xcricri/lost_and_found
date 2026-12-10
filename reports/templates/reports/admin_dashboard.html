@@ -1,91 +1,239 @@
-
 {% extends "admin/index.html" %}
 {% load admin_statistics %}
 
-{% block content %}
-
-{% get_admin_statistics as statistik %}
-
-{% if statistik %}
-
+{% block extrastyle %}
+{{ block.super }}
 <style>
-    .statistics-container {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    /* Modern Minimalist White, Blue, Red Theme Overrides for Django Admin */
+    :root {
+        --primary: #2563EB;
+        --secondary: #1E40AF;
+        --accent: #FFFFFF;
+        --header-bg: #FFFFFF;
+        --header-color: #0F172A;
+        --header-link-color: #2563EB;
+        --body-bg: #F8FAFC;
+        --body-fg: #0F172A;
+        --hairline-color: #E2E8F0;
+        --border-color: #CBD5E1;
+        --button-bg: #2563EB;
+        --button-hover-bg: #1D4ED8;
+        --default-button-bg: #2563EB;
+        --default-button-hover-bg: #1D4ED8;
+        --delete-button-bg: #DC2626;
+        --delete-button-hover-bg: #B91C1C;
+    }
+
+    #header {
+        border-bottom: 1px solid #E2E8F0;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    #branding h1, #branding h1 a:link, #branding h1 a:visited {
+        color: #0F172A;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+    }
+
+    .lf-admin-wrapper {
+        margin-bottom: 28px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .lf-admin-banner {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 14px;
+        padding: 20px 24px;
+        margin-bottom: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
         gap: 16px;
-        margin-bottom: 25px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
     }
 
-    .statistics-card {
-        background-color: var(--body-bg);
-        color: var(--body-fg);
-        border: 1px solid var(--border-color);
-        border-left: 5px solid;
-        border-radius: 8px;
-        padding: 20px;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    .lf-admin-banner h2 {
+        margin: 0 0 4px 0 !important;
+        padding: 0 !important;
+        background: none !important;
+        color: #0F172A !important;
+        font-size: 18px !important;
+        font-weight: 700 !important;
+        text-transform: none !important;
     }
 
-    .statistics-card h3 {
-        font-size: 14px;
+    .lf-admin-banner p {
         margin: 0;
+        color: #64748B;
+        font-size: 13px;
     }
 
-    .statistics-card p {
-        font-size: 32px;
-        font-weight: bold;
-        margin: 12px 0;
+    .lf-admin-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
     }
 
-    .total {
-        border-left-color: #2563eb;
+    .lf-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 15px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none !important;
+        transition: all 0.15s ease;
     }
 
-    .hilang {
-        border-left-color: #dc2626;
+    .lf-btn-blue {
+        background: #2563EB;
+        color: #FFFFFF !important;
     }
 
-    .ditemukan {
-        border-left-color: #d97706;
+    .lf-btn-blue:hover {
+        background: #1D4ED8;
     }
 
-    .dikembalikan {
-        border-left-color: #16a34a;
+    .lf-btn-outline {
+        background: #FFFFFF;
+        color: #1E293B !important;
+        border: 1px solid #CBD5E1;
+    }
+
+    .lf-btn-outline:hover {
+        border-color: #2563EB;
+        color: #2563EB !important;
+    }
+
+    .lf-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+    }
+
+    .lf-stat-card {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 14px;
+        padding: 18px 20px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+
+    .lf-stat-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+    }
+
+    .lf-card-total::before { background: #0F172A; }
+    .lf-card-hilang::before { background: #DC2626; }
+    .lf-card-ditemukan::before { background: #2563EB; }
+    .lf-card-kembali::before { background: #3B82F6; }
+
+    .lf-stat-label {
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #64748B;
+        margin-bottom: 8px;
+    }
+
+    .lf-stat-value {
+        font-size: 28px;
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 6px;
+    }
+
+    .lf-card-total .lf-stat-value { color: #0F172A; }
+    .lf-card-hilang .lf-stat-value { color: #DC2626; }
+    .lf-card-ditemukan .lf-stat-value { color: #2563EB; }
+    .lf-card-kembali .lf-stat-value { color: #1D4ED8; }
+
+    .lf-stat-desc {
+        font-size: 12px;
+        color: #94A3B8;
+    }
+
+    /* Styling Tabel Modul Bawaan Django Admin */
+    .module {
+        border-radius: 12px !important;
+        overflow: hidden;
+        border: 1px solid #E2E8F0 !important;
+        background: #FFFFFF !important;
+    }
+
+    .module caption, .module h2 {
+        background: #2563EB !important;
+        color: #FFFFFF !important;
+        font-weight: 600 !important;
+        padding: 10px 14px !important;
     }
 </style>
+{% endblock %}
 
-<h2>Statistik Lost and Found</h2>
+{% block content %}
+{% get_admin_statistics as stats %}
 
-<div class="statistics-container">
-
-    <div class="statistics-card total">
-        <h3>Total Laporan</h3>
-        <p>{{ statistik.total_laporan }}</p>
+<div class="lf-admin-wrapper">
+    <!-- Header Banner & Quick Actions -->
+    <div class="lf-admin-banner">
+        <div>
+            <h2>Ringkasan Operasional Lost &amp; Found</h2>
+            <p>Pantau laporan kehilangan, penemuan barang, dan status pengembalian secara real-time.</p>
+        </div>
+        <div class="lf-admin-actions">
+            <a href="{% url 'admin:reports_barang_changelist' %}" class="lf-btn lf-btn-blue">
+                Kelola Semua Laporan
+            </a>
+            <a href="{% url 'admin:reports_barang_changelist' %}?duplikat=ya" class="lf-btn lf-btn-outline">
+                Cek Kandidat Duplikat
+            </a>
+            <a href="{% url 'home' %}" class="lf-btn lf-btn-outline">
+                Lihat Halaman Publik &rarr;
+            </a>
+        </div>
     </div>
 
-    <div class="statistics-card hilang">
-        <h3>Barang Hilang</h3>
-        <p>{{ statistik.total_hilang }}</p>
-    </div>
+    <!-- 4 Kartu Statistik KPI -->
+    {% if stats %}
+        <div class="lf-stats-grid">
+            <div class="lf-stat-card lf-card-total">
+                <div class="lf-stat-label">Total Laporan</div>
+                <div class="lf-stat-value">{{ stats.total_laporan }}</div>
+                <div class="lf-stat-desc">Seluruh data laporan masuk</div>
+            </div>
 
-    <div class="statistics-card ditemukan">
-        <h3>Barang Ditemukan</h3>
-        <p>{{ statistik.total_ditemukan }}</p>
-    </div>
+            <div class="lf-stat-card lf-card-hilang">
+                <div class="lf-stat-label">Barang Hilang</div>
+                <div class="lf-stat-value">{{ stats.total_hilang }}</div>
+                <div class="lf-stat-desc">Laporan kehilangan aktif</div>
+            </div>
 
-    <div class="statistics-card dikembalikan">
-        <h3>Barang Dikembalikan</h3>
-        <p>{{ statistik.total_dikembalikan|default_if_none:"-" }}</p>
+            <div class="lf-stat-card lf-card-ditemukan">
+                <div class="lf-stat-label">Barang Ditemukan</div>
+                <div class="lf-stat-value">{{ stats.total_ditemukan }}</div>
+                <div class="lf-stat-desc">Total barang temuan tercatat</div>
+            </div>
 
-        {% if statistik.total_dikembalikan == None %}
-            <small>Data pengembalian belum tersedia</small>
-        {% endif %}
-    </div>
-
+            <div class="lf-stat-card lf-card-kembali">
+                <div class="lf-stat-label">Sudah Dikembalikan</div>
+                <div class="lf-stat-value">{{ stats.total_dikembalikan }}</div>
+                <div class="lf-stat-desc">Kasus penemuan selesai</div>
+            </div>
+        </div>
+    {% endif %}
 </div>
 
-{% endif %}
-
+<!-- Daftar Modul Manajemen Django Admin -->
 {{ block.super }}
-
 {% endblock %}
