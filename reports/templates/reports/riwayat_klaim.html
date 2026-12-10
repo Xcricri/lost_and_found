@@ -1,0 +1,157 @@
+
+{% extends "reports/base.html" %}
+
+{% block title %}Riwayat Klaim{% endblock %}
+
+{% block content %}
+
+<div class="max-w-4xl mx-auto">
+
+    <div class="mb-6">
+        <a href="{% url 'home' %}"
+           class="text-sm font-semibold text-slate-600 hover:text-slate-900">
+            ← Kembali ke Beranda
+        </a>
+
+        <h1 class="text-2xl font-bold text-slate-900 mt-3">
+            Riwayat Klaim Barang
+        </h1>
+
+        <p class="text-sm text-slate-500 mt-1">
+            Pantau perkembangan pengajuan klaim barang milikmu.
+        </p>
+    </div>
+
+    {% if daftar_klaim %}
+
+        <div class="space-y-4">
+
+            {% for klaim in daftar_klaim %}
+
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+
+                    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+
+                        <div>
+                            <h2 class="font-bold text-slate-900 text-lg">
+                                {{ klaim.barang.nama }}
+                            </h2>
+
+                            <p class="text-sm text-slate-500 mt-1">
+                                {{ klaim.barang.get_kategori_display }}
+                                · {{ klaim.barang.lokasi }}
+                            </p>
+
+                            <p class="text-xs text-slate-400 mt-2">
+                                Diajukan pada:
+                                {{ klaim.tanggal_klaim|date:"d M Y, H:i" }}
+                            </p>
+                        </div>
+
+                        {% if klaim.status == "menunggu_verifikasi" %}
+
+                            <span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-700">
+                                Menunggu Verifikasi
+                            </span>
+
+                        {% elif klaim.status == "disetujui" %}
+
+                            <span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">
+                                Disetujui
+                            </span>
+
+                        {% elif klaim.status == "ditolak" %}
+
+                            <span class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700">
+                                Ditolak
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-slate-100">
+
+                        <p class="text-sm font-semibold text-slate-700">
+                            Alasan Klaim
+                        </p>
+
+                        <p class="text-sm text-slate-600 mt-1">
+                            {{ klaim.alasan }}
+                        </p>
+
+                        {% if klaim.bukti_kepemilikan %}
+                            <div class="mt-4">
+                                <p class="text-sm font-semibold text-slate-700 mb-2">
+                                    Bukti Kepemilikan
+                                </p>
+
+                                <a href="{{ klaim.bukti_kepemilikan.url }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    <img src="{{ klaim.bukti_kepemilikan.url }}"
+                                         alt="Bukti kepemilikan"
+                                         class="w-32 h-32 object-cover rounded-xl border border-slate-200 hover:opacity-80 transition">
+                                </a>
+                            </div>
+                        {% endif %}
+
+                        {% if klaim.status == "menunggu_verifikasi" %}
+
+                            <p class="text-xs text-yellow-700 bg-yellow-50 rounded-lg p-3 mt-4">
+                                Pengajuan klaimmu sedang diperiksa oleh admin.
+                            </p>
+
+                        {% elif klaim.status == "disetujui" %}
+
+                            <p class="text-xs text-green-700 bg-green-50 rounded-lg p-3 mt-4">
+                                Klaimmu telah disetujui oleh admin.
+                            </p>
+
+                        {% elif klaim.status == "ditolak" %}
+
+                            <p class="text-xs text-red-700 bg-red-50 rounded-lg p-3 mt-4">
+                                Klaimmu ditolak oleh admin.
+                            </p>
+
+                        {% endif %}
+
+                        <div class="mt-4">
+                            <a href="{% url 'detail_laporan' klaim.barang.id %}"
+                               class="text-sm font-semibold text-blue-600 hover:text-blue-800">
+                                Lihat Detail Barang →
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-10 text-center">
+
+            <h2 class="font-bold text-slate-900">
+                Belum Ada Riwayat Klaim
+            </h2>
+
+            <p class="text-sm text-slate-500 mt-2">
+                Pengajuan klaim barang yang kamu buat akan muncul di sini.
+            </p>
+
+            <a href="{% url 'home' %}"
+               class="inline-block mt-5 px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-blue-600 transition">
+                Cari Barang
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

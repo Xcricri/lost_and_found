@@ -2,25 +2,24 @@
 from django import forms
 from django.contrib import admin
 from django.utils.html import format_html
+from django.db import transaction
 
-from .models import Barang
+from .models import Barang, KlaimBarang
 from .admin_filters import DuplikatFilter, tandai_duplikat
 
-
-# Validasi formulir pengelolaan barang
 class BarangAdminForm(forms.ModelForm):
-
+    # Form untuk mengelola data barang
     class Meta:
         model = Barang
         fields = "__all__"
 
+    # Validasi data sebelum disimpan
     def clean(self):
         cleaned_data = super().clean()
 
         jenis = cleaned_data.get("jenis_laporan")
         dikembalikan = cleaned_data.get("sudah_dikembalikan")
 
-        # Barang hilang tidak boleh ditandai sudah dikembalikan
         if dikembalikan and jenis != "ditemukan":
             self.add_error(
                 "sudah_dikembalikan",
@@ -29,19 +28,20 @@ class BarangAdminForm(forms.ModelForm):
 
         return cleaned_data
 
-
-# Filter status pengembalian barang
+# Filter pengembalian
 class PengembalianFilter(admin.SimpleListFilter):
 
     title = "Status pengembalian"
     parameter_name = "pengembalian"
 
+    # Menentukan opsi filter
     def lookups(self, request, model_admin):
         return (
             ("sudah", "Sudah dikembalikan"),
             ("belum", "Belum dikembalikan"),
         )
 
+    # Menerapkan filter berdasarkan opsi yang dipilih
     def queryset(self, request, queryset):
 
         if self.value() == "sudah":
@@ -61,10 +61,9 @@ class PengembalianFilter(admin.SimpleListFilter):
 
 @admin.register(Barang)
 class BarangAdmin(admin.ModelAdmin):
-
+    # Admin untuk mengelola data barang
     form = BarangAdminForm
 
-    # Kolom yang ditampilkan pada daftar laporan
     list_display = (
         "id",
         "nama",
@@ -78,14 +77,12 @@ class BarangAdmin(admin.ModelAdmin):
 
     list_display_links = ("id", "nama")
 
-    # Pencarian laporan berdasarkan kata kunci
     search_fields = (
         "nama",
         "deskripsi",
         "lokasi",
     )
 
-    # Filter laporan
     list_filter = (
         "jenis_laporan",
         "kategori",
@@ -94,19 +91,16 @@ class BarangAdmin(admin.ModelAdmin):
         DuplikatFilter,
     )
 
-    # Mengurutkan laporan terbaru
     ordering = ("-tanggal_laporan", "-id")
 
     list_per_page = 20
 
-    # Field yang tidak dapat diubah secara manual
     readonly_fields = (
         "id",
         "tanggal_laporan",
         "preview_gambar",
     )
 
-    # Susunan informasi pada halaman detail
     fields = (
         "id",
         "nama",
@@ -120,16 +114,18 @@ class BarangAdmin(admin.ModelAdmin):
         "tanggal_laporan",
     )
 
-    # Menambahkan informasi duplikat ke queryset
+    # Menandai barang sebagai duplikat
     def get_queryset(self, request):
         queryset = super().get_queryset(request)
         return tandai_duplikat(queryset)
 
-    # Menampilkan indikator duplikat
+    # Menampilkan status duplikat
     @admin.display(
         description="Kandidat duplikat",
         boolean=True,
     )
+
+    # Menampilkan status duplikat
     def status_duplikat(self, obj):
         return obj.kandidat_duplikat
 
@@ -145,20 +141,87 @@ class BarangAdmin(admin.ModelAdmin):
 
         return "Belum dikembalikan"
 
-    # Menampilkan foto barang pada halaman detail
+    # Menampilkan preview gambar
     @admin.display(description="Preview gambar")
     def preview_gambar(self, obj):
 
         if obj and obj.gambar:
             return format_html(
                 '<img src="{}" style="max-width:300px; '
-                'max-height:250px; border-radius:8px;" '
-                'alt="Foto barang">',
+                'max-height:250px; border-radius:8px;" alt="Foto barang">',
                 obj.gambar.url,
             )
 
         return "Tidak ada gambar"
 
 
-# Mempertahankan dashboard statistik sebelumnya
+# Admin klaim barang
+@admin.register(KlaimBarang)
+class KlaimBarangAdmin(admin.ModelAdmin):
+
+    list_display = (
+        "id",
+        "barang",
+        "pengaju",
+        "status",
+        "tanggal_klaim",
+    )
+
+    list_display_links = ("id", "barang")
+
+    list_editable = ("status",)
+
+    list_filter = (
+        "status",
+        "tanggal_klaim",
+    )
+
+    search_fields = (
+        "barang__nama",
+        "pengaju__username",
+        "pengaju__first_name",
+        "alasan",
+    )
+
+    readonly_fields = (
+        "tanggal_klaim",
+    )
+
+    fields = (
+        "barang",
+        "pengaju",
+        "alasan",
+        "bukti_kepemilikan",
+        "status",
+        "tanggal_klaim",
+    )
+
+    ordering = ("-tanggal_klaim",)
+
+    list_per_page = 20
+
+    # Validasi data sebelum disimpan
+    @transaction.atomic
+    def save_model(self, request, obj, form, change):
+
+        super().save_model(request, obj, form, change)
+
+        # Jika klaim disetujui, tandai barang sebagai dikembalikan.
+        if obj.status == "disetujui":
+
+            barang = obj.barang
+
+            barang.sudah_dikembalikan = True
+
+            barang.status_barang = "dikembalikan"
+
+            barang.save(
+                update_fields=[
+                    "sudah_dikembalikan",
+                    "status_barang",
+                ]
+            )
+
+
+# Dashboard statistik
 admin.site.index_template = "reports/admin_dashboard.html"

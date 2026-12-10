@@ -1,10 +1,10 @@
+
 {% extends "admin/index.html" %}
 {% load admin_statistics %}
 
 {% block extrastyle %}
 {{ block.super }}
 <style>
-    /* Modern Minimalist White, Blue, Red Theme Overrides for Django Admin */
     :root {
         --primary: #2563EB;
         --secondary: #1E40AF;
@@ -29,7 +29,9 @@
         box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
 
-    #branding h1, #branding h1 a:link, #branding h1 a:visited {
+    #branding h1,
+    #branding h1 a:link,
+    #branding h1 a:visited {
         color: #0F172A;
         font-weight: 700;
         letter-spacing: -0.02em;
@@ -164,7 +166,6 @@
         color: #94A3B8;
     }
 
-    /* Styling Tabel Modul Bawaan Django Admin */
     .module {
         border-radius: 12px !important;
         overflow: hidden;
@@ -172,7 +173,8 @@
         background: #FFFFFF !important;
     }
 
-    .module caption, .module h2 {
+    .module caption,
+    .module h2 {
         background: #2563EB !important;
         color: #FFFFFF !important;
         font-weight: 600 !important;
@@ -185,55 +187,68 @@
 {% get_admin_statistics as stats %}
 
 <div class="lf-admin-wrapper">
-    <!-- Header Banner & Quick Actions -->
     <div class="lf-admin-banner">
         <div>
             <h2>Ringkasan Operasional Lost &amp; Found</h2>
-            <p>Pantau laporan kehilangan, penemuan barang, dan status pengembalian secara real-time.</p>
+            <p>
+                Pantau laporan kehilangan, penemuan barang,
+                dan status pengembalian secara real-time.
+            </p>
         </div>
+
         <div class="lf-admin-actions">
-            <a href="{% url 'admin:reports_barang_changelist' %}" class="lf-btn lf-btn-blue">
+            <a href="{% url 'admin:reports_barang_changelist' %}"
+               class="lf-btn lf-btn-blue">
                 Kelola Semua Laporan
             </a>
-            <a href="{% url 'admin:reports_barang_changelist' %}?duplikat=ya" class="lf-btn lf-btn-outline">
+
+            <a href="{% url 'admin:reports_barang_changelist' %}?duplikat=ya"
+               class="lf-btn lf-btn-outline">
                 Cek Kandidat Duplikat
             </a>
+
             <a href="{% url 'home' %}" class="lf-btn lf-btn-outline">
                 Lihat Halaman Publik &rarr;
             </a>
         </div>
     </div>
 
-    <!-- 4 Kartu Statistik KPI -->
     {% if stats %}
-        <div class="lf-stats-grid">
-            <div class="lf-stat-card lf-card-total">
-                <div class="lf-stat-label">Total Laporan</div>
-                <div class="lf-stat-value">{{ stats.total_laporan }}</div>
-                <div class="lf-stat-desc">Seluruh data laporan masuk</div>
-            </div>
+    <div class="lf-stats-grid">
+        <div class="lf-stat-card lf-card-total">
+            <div class="lf-stat-label">Total Laporan</div>
+            <div class="lf-stat-value">{{ stats.total_laporan }}</div>
+            <div class="lf-stat-desc">Seluruh data laporan masuk</div>
+        </div>
 
-            <div class="lf-stat-card lf-card-hilang">
-                <div class="lf-stat-label">Barang Hilang</div>
-                <div class="lf-stat-value">{{ stats.total_hilang }}</div>
-                <div class="lf-stat-desc">Laporan kehilangan aktif</div>
-            </div>
+        <div class="lf-stat-card lf-card-hilang">
+            <div class="lf-stat-label">Barang Hilang</div>
+            <div class="lf-stat-value">{{ stats.total_hilang }}</div>
+            <div class="lf-stat-desc">Laporan kehilangan aktif</div>
+        </div>
 
-            <div class="lf-stat-card lf-card-ditemukan">
-                <div class="lf-stat-label">Barang Ditemukan</div>
-                <div class="lf-stat-value">{{ stats.total_ditemukan }}</div>
-                <div class="lf-stat-desc">Total barang temuan tercatat</div>
-            </div>
+        <div class="lf-stat-card lf-card-ditemukan">
+            <div class="lf-stat-label">Barang Ditemukan</div>
+            <div class="lf-stat-value">{{ stats.total_ditemukan }}</div>
+            <div class="lf-stat-desc">Total barang temuan tercatat</div>
+        </div>
 
-            <div class="lf-stat-card lf-card-kembali">
-                <div class="lf-stat-label">Sudah Dikembalikan</div>
-                <div class="lf-stat-value">{{ stats.total_dikembalikan }}</div>
-                <div class="lf-stat-desc">Kasus penemuan selesai</div>
+        <div class="lf-stat-card lf-card-kembali">
+            <div class="lf-stat-label">Sudah Dikembalikan</div>
+            <div class="lf-stat-value">
+                {{ stats.total_dikembalikan|default_if_none:"-" }}
+            </div>
+            <div class="lf-stat-desc">
+                {% if stats.total_dikembalikan == None %}
+                    Data pengembalian belum tersedia
+                {% else %}
+                    Kasus penemuan selesai
+                {% endif %}
             </div>
         </div>
+    </div>
     {% endif %}
 </div>
 
-<!-- Daftar Modul Manajemen Django Admin -->
 {{ block.super }}
 {% endblock %}

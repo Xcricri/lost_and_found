@@ -1,6 +1,7 @@
+
 {% extends "reports/base.html" %}
 
-{% block title %}Edit Laporan — {{ barang.nama }}{% endblock %}
+{% block title %}Edit Laporan - {{ barang.nama }}{% endblock %}
 
 {% block content %}
 <div class="max-w-2xl mx-auto">
@@ -8,7 +9,10 @@
     <nav class="flex items-center gap-2 text-xs font-medium text-slate-500 mb-6">
         <a href="{% url 'home' %}" class="hover:text-blue-600 transition">Beranda</a>
         <span>/</span>
-        <a href="{% url 'detail_laporan' barang.id %}" class="hover:text-blue-600 transition truncate max-w-[160px]">{{ barang.nama }}</a>
+        <a href="{% url 'detail_laporan' barang.id %}"
+           class="hover:text-blue-600 transition truncate max-w-[160px]">
+            {{ barang.nama }}
+        </a>
         <span>/</span>
         <span class="text-slate-900 font-semibold">Edit Laporan</span>
     </nav>
@@ -23,34 +27,54 @@
             </p>
         </div>
 
-        <form method="POST" enctype="multipart/form-data" action="{% url 'edit_laporan' barang.id %}" class="space-y-5">
+        <form method="POST"
+              enctype="multipart/form-data"
+              action="{% url 'edit_laporan' barang.id %}"
+              class="space-y-5">
             {% csrf_token %}
 
-            <!-- Pilihan Jenis Laporan -->
+            <!-- Jenis Laporan -->
             <div>
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2.5">
                     Jenis Laporan <span class="text-red-600">*</span>
                 </label>
+
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <label class="cursor-pointer">
-                        <input type="radio" name="jenis_laporan" value="hilang" class="peer sr-only" required {% if barang.jenis_laporan == 'hilang' %}checked{% endif %}>
+                        <input type="radio"
+                               name="jenis_laporan"
+                               value="hilang"
+                               class="peer sr-only"
+                               required
+                               {% if barang.jenis_laporan == 'hilang' %}checked{% endif %}>
+
                         <div class="p-4 rounded-xl border-2 border-slate-200 bg-white peer-checked:border-red-600 peer-checked:bg-red-50/50 transition">
                             <div class="flex items-center gap-2.5 mb-1">
                                 <span class="w-3 h-3 rounded-full bg-red-600"></span>
                                 <span class="font-bold text-sm text-slate-900">Barang Hilang</span>
                             </div>
-                            <p class="text-xs text-slate-500">Status laporan kehilangan barang.</p>
+                            <p class="text-xs text-slate-500">
+                                Status laporan kehilangan barang.
+                            </p>
                         </div>
                     </label>
 
                     <label class="cursor-pointer">
-                        <input type="radio" name="jenis_laporan" value="ditemukan" class="peer sr-only" required {% if barang.jenis_laporan == 'ditemukan' %}checked{% endif %}>
+                        <input type="radio"
+                               name="jenis_laporan"
+                               value="ditemukan"
+                               class="peer sr-only"
+                               required
+                               {% if barang.jenis_laporan == 'ditemukan' %}checked{% endif %}>
+
                         <div class="p-4 rounded-xl border-2 border-slate-200 bg-white peer-checked:border-blue-600 peer-checked:bg-blue-50/50 transition">
                             <div class="flex items-center gap-2.5 mb-1">
                                 <span class="w-3 h-3 rounded-full bg-blue-600"></span>
                                 <span class="font-bold text-sm text-slate-900">Barang Ditemukan</span>
                             </div>
-                            <p class="text-xs text-slate-500">Status laporan penemuan barang.</p>
+                            <p class="text-xs text-slate-500">
+                                Status laporan penemuan barang.
+                            </p>
                         </div>
                     </label>
                 </div>
@@ -61,31 +85,32 @@
                 <label for="nama" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
                     Nama Barang <span class="text-red-600">*</span>
                 </label>
-                <input
-                    type="text"
-                    id="nama"
-                    name="nama"
-                    value="{{ barang.nama }}"
-                    maxlength="100"
-                    required
-                    class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition"
-                >
+
+                <input type="text"
+                       id="nama"
+                       name="nama"
+                       value="{{ barang.nama }}"
+                       maxlength="100"
+                       required
+                       class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition">
             </div>
 
-            <!-- Kategori & Lokasi -->
+            <!-- Kategori dan Lokasi -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label for="kategori" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
                         Kategori <span class="text-red-600">*</span>
                     </label>
-                    <select
-                        id="kategori"
-                        name="kategori"
-                        class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition"
-                    >
-                        {% for value, label in categories %}
-                            <option value="{{ value }}" {% if barang.kategori == value %}selected{% endif %}>{{ label }}</option>
-                        {% endfor %}
+
+                    <select id="kategori"
+                            name="kategori"
+                            required
+                            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition">
+                        <option value="elektronik" {% if barang.kategori == "elektronik" %}selected{% endif %}>Elektronik</option>
+                        <option value="tumbler" {% if barang.kategori == "tumbler" %}selected{% endif %}>Tumbler</option>
+                        <option value="buku" {% if barang.kategori == "buku" %}selected{% endif %}>Buku</option>
+                        <option value="dokumen" {% if barang.kategori == "dokumen" %}selected{% endif %}>Dokumen</option>
+                        <option value="lainnya" {% if barang.kategori == "lainnya" %}selected{% endif %}>Lainnya</option>
                     </select>
                 </div>
 
@@ -93,15 +118,14 @@
                     <label for="lokasi" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
                         Lokasi Kejadian <span class="text-red-600">*</span>
                     </label>
-                    <input
-                        type="text"
-                        id="lokasi"
-                        name="lokasi"
-                        value="{{ barang.lokasi }}"
-                        maxlength="200"
-                        required
-                        class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition"
-                    >
+
+                    <input type="text"
+                           id="lokasi"
+                           name="lokasi"
+                           value="{{ barang.lokasi }}"
+                           maxlength="200"
+                           required
+                           class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition">
                 </div>
             </div>
 
@@ -110,41 +134,69 @@
                 <label for="deskripsi" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
                     Deskripsi &amp; Kontak <span class="text-red-600">*</span>
                 </label>
-                <textarea
-                    id="deskripsi"
-                    name="deskripsi"
-                    rows="4"
-                    required
-                    class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition"
-                >{{ barang.deskripsi }}</textarea>
+
+                <textarea id="deskripsi"
+                          name="deskripsi"
+                          rows="4"
+                          required
+                          class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition">{{ barang.deskripsi }}</textarea>
             </div>
 
-            <!-- Ganti Foto Barang -->
+            <!-- Foto Barang -->
             <div>
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
-                    Foto Barang <span class="text-slate-400 font-normal normal-case">(Biarkan kosong jika tidak ingin mengganti)</span>
+                    Foto Barang
+                    <span class="text-slate-400 font-normal normal-case">
+                        (Biarkan kosong jika tidak ingin mengganti)
+                    </span>
                 </label>
-                <label for="gambar" class="flex flex-col items-center justify-center w-full p-6 border-2 border-dashed border-slate-300 rounded-2xl bg-slate-50 hover:bg-blue-50/40 hover:border-blue-400 cursor-pointer transition">
+
+                <label for="gambar"
+                       class="flex flex-col items-center justify-center w-full p-6 border-2 border-dashed border-slate-300 rounded-2xl bg-slate-50 hover:bg-blue-50/40 hover:border-blue-400 cursor-pointer transition">
+
                     {% if barang.gambar %}
-                        <img id="preview-img" src="{{ barang.gambar.url }}" alt="{{ barang.nama }}" class="max-h-48 rounded-xl mb-3 shadow-sm object-contain">
-                        <span class="text-xs font-semibold text-blue-600">Klik area ini untuk mengganti foto</span>
+                        <img id="preview-img"
+                             src="{{ barang.gambar.url }}"
+                             alt="{{ barang.nama }}"
+                             class="max-h-48 rounded-xl mb-3 shadow-sm object-contain">
+
+                        <span id="upload-placeholder"
+                              class="text-xs font-semibold text-blue-600">
+                            Klik area ini untuk mengganti foto
+                        </span>
                     {% else %}
-                        <img id="preview-img" src="#" alt="Preview" class="hidden max-h-48 rounded-xl mb-3 shadow-sm object-contain">
+                        <img id="preview-img"
+                             src="#"
+                             alt="Preview"
+                             class="hidden max-h-48 rounded-xl mb-3 shadow-sm object-contain">
+
                         <div id="upload-placeholder" class="text-center">
-                            <p class="text-xs font-semibold text-slate-700">Klik untuk mengunggah foto baru</p>
-                            <p class="text-[11px] text-slate-400 mt-0.5">Format JPG, PNG, atau WEBP</p>
+                            <p class="text-xs font-semibold text-slate-700">
+                                Klik untuk mengunggah foto baru
+                            </p>
+                            <p class="text-[11px] text-slate-400 mt-0.5">
+                                Format JPG, PNG, atau WEBP
+                            </p>
                         </div>
                     {% endif %}
-                    <input id="gambar" name="gambar" type="file" accept="image/*" class="hidden">
+
+                    <input id="gambar"
+                           name="gambar"
+                           type="file"
+                           accept="image/*"
+                           class="hidden">
                 </label>
             </div>
 
-            <!-- Action Buttons -->
+            <!-- Tombol -->
             <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
-                <a href="{% url 'detail_laporan' barang.id %}" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+                <a href="{% url 'detail_laporan' barang.id %}"
+                   class="px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
                     Batal
                 </a>
-                <button type="submit" class="px-6 py-2.5 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-sm transition">
+
+                <button type="submit"
+                        class="px-6 py-2.5 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-sm transition">
                     Simpan Perubahan
                 </button>
             </div>
@@ -161,10 +213,14 @@
 
     inputGambar.addEventListener('change', function(e) {
         const file = e.target.files[0];
+
         if (file) {
             previewImg.src = URL.createObjectURL(file);
             previewImg.classList.remove('hidden');
-            if (placeholder) placeholder.classList.add('hidden');
+
+            if (placeholder) {
+                placeholder.classList.add('hidden');
+            }
         }
     });
 </script>
