@@ -1,59 +1,129 @@
-
 {% extends "admin/index.html" %}
 {% load admin_statistics %}
 
 {% block extrastyle %}
 {{ block.super }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
     :root {
-        --primary: #2563EB;
-        --secondary: #1E40AF;
+        --primary: #00468C;
+        --secondary: #003366;
         --accent: #FFFFFF;
         --header-bg: #FFFFFF;
         --header-color: #0F172A;
-        --header-link-color: #2563EB;
+        --header-link-color: #00468C;
         --body-bg: #F8FAFC;
         --body-fg: #0F172A;
         --hairline-color: #E2E8F0;
         --border-color: #CBD5E1;
-        --button-bg: #2563EB;
-        --button-hover-bg: #1D4ED8;
-        --default-button-bg: #2563EB;
-        --default-button-hover-bg: #1D4ED8;
-        --delete-button-bg: #DC2626;
-        --delete-button-hover-bg: #B91C1C;
+        --button-bg: #00468C;
+        --button-hover-bg: #003366;
+        --default-button-bg: #00468C;
+        --default-button-hover-bg: #003366;
+        --delete-button-bg: #C8102E;
+        --delete-button-hover-bg: #A00D25;
     }
 
+    body {
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        background-color: #F8FAFC !important;
+    }
+
+    /* Garis Aksen Atas Khas Merah-Biru Fasilkom di Header Admin */
     #header {
+        position: relative;
+        background: #FFFFFF !important;
         border-bottom: 1px solid #E2E8F0;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+        padding-top: 14px;
+    }
+
+    #header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #00468C 50%, #C8102E 50%);
     }
 
     #branding h1,
     #branding h1 a:link,
     #branding h1 a:visited {
-        color: #0F172A;
-        font-weight: 700;
+        color: #0F172A !important;
+        font-weight: 800;
         letter-spacing: -0.02em;
     }
 
+    #user-tools,
+    #user-tools a:link,
+    #user-tools a:visited {
+        color: #475569 !important;
+        font-weight: 500;
+    }
+
+    #user-tools a:hover {
+        color: #00468C !important;
+        border-bottom-color: #00468C !important;
+    }
+
+    /* Wrapper Dashboard Custom */
     .lf-admin-wrapper {
         margin-bottom: 28px;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     .lf-admin-banner {
+        position: relative;
         background: #FFFFFF;
         border: 1px solid #E2E8F0;
-        border-radius: 14px;
-        padding: 20px 24px;
+        border-radius: 16px;
+        padding: 22px 24px;
         margin-bottom: 20px;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: 16px;
+        overflow: hidden;
         box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+    }
+
+    .lf-admin-banner::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 4px;
+        background: linear-gradient(180deg, #00468C 0%, #C8102E 100%);
+    }
+
+    .lf-admin-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #EFF6FF;
+        border: 1px solid #DBEAFE;
+        color: #00468C;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+
+    .lf-admin-badge-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #C8102E;
     }
 
     .lf-admin-banner h2 {
@@ -61,8 +131,9 @@
         padding: 0 !important;
         background: none !important;
         color: #0F172A !important;
-        font-size: 18px !important;
-        font-weight: 700 !important;
+        font-size: 19px !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.01em !important;
         text-transform: none !important;
     }
 
@@ -70,6 +141,7 @@
         margin: 0;
         color: #64748B;
         font-size: 13px;
+        line-height: 1.5;
     }
 
     .lf-admin-actions {
@@ -81,9 +153,10 @@
     .lf-btn {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 6px;
-        padding: 9px 15px;
-        border-radius: 10px;
+        padding: 10px 16px;
+        border-radius: 12px;
         font-size: 13px;
         font-weight: 600;
         text-decoration: none !important;
@@ -91,12 +164,24 @@
     }
 
     .lf-btn-blue {
-        background: #2563EB;
+        background: #00468C;
         color: #FFFFFF !important;
+        box-shadow: 0 1px 2px rgba(0, 70, 140, 0.15);
     }
 
     .lf-btn-blue:hover {
-        background: #1D4ED8;
+        background: #003366;
+    }
+
+    .lf-btn-red-soft {
+        background: #FEF2F2;
+        color: #C8102E !important;
+        border: 1px solid #FECACA;
+    }
+
+    .lf-btn-red-soft:hover {
+        background: #FEE2E2;
+        border-color: #FCA5A5;
     }
 
     .lf-btn-outline {
@@ -106,24 +191,32 @@
     }
 
     .lf-btn-outline:hover {
-        border-color: #2563EB;
-        color: #2563EB !important;
+        border-color: #00468C;
+        color: #00468C !important;
+        background: #F8FAFC;
     }
 
+    /* Grid Statistik */
     .lf-stats-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
         gap: 16px;
     }
 
     .lf-stat-card {
         background: #FFFFFF;
         border: 1px solid #E2E8F0;
-        border-radius: 14px;
-        padding: 18px 20px;
+        border-radius: 16px;
+        padding: 20px;
         position: relative;
         overflow: hidden;
         box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+        transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .lf-stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
     }
 
     .lf-stat-card::before {
@@ -136,49 +229,85 @@
     }
 
     .lf-card-total::before { background: #0F172A; }
-    .lf-card-hilang::before { background: #DC2626; }
-    .lf-card-ditemukan::before { background: #2563EB; }
-    .lf-card-kembali::before { background: #3B82F6; }
+    .lf-card-hilang::before { background: #C8102E; }
+    .lf-card-ditemukan::before { background: #00468C; }
+    .lf-card-kembali::before { background: linear-gradient(90deg, #00468C, #C8102E); }
+
+    .lf-card-hilang:hover { border-color: #FECACA; }
+    .lf-card-ditemukan:hover { border-color: #BFDBFE; }
 
     .lf-stat-label {
-        font-size: 12px;
-        font-weight: 600;
+        font-size: 11px;
+        font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.05em;
         color: #64748B;
-        margin-bottom: 8px;
+        margin-bottom: 10px;
     }
 
     .lf-stat-value {
-        font-size: 28px;
+        font-size: 30px;
         font-weight: 800;
         line-height: 1.1;
         margin-bottom: 6px;
+        letter-spacing: -0.02em;
     }
 
     .lf-card-total .lf-stat-value { color: #0F172A; }
-    .lf-card-hilang .lf-stat-value { color: #DC2626; }
-    .lf-card-ditemukan .lf-stat-value { color: #2563EB; }
-    .lf-card-kembali .lf-stat-value { color: #1D4ED8; }
+    .lf-card-hilang .lf-stat-value { color: #C8102E; }
+    .lf-card-ditemukan .lf-stat-value { color: #00468C; }
+    .lf-card-kembali .lf-stat-value { color: #00468C; }
 
     .lf-stat-desc {
         font-size: 12px;
         color: #94A3B8;
+        font-weight: 500;
     }
 
+    /* Kustomisasi Modul Bawaan Django Admin */
     .module {
-        border-radius: 12px !important;
+        border-radius: 14px !important;
         overflow: hidden;
         border: 1px solid #E2E8F0 !important;
         background: #FFFFFF !important;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     }
 
     .module caption,
     .module h2 {
-        background: #2563EB !important;
+        background: #00468C !important;
         color: #FFFFFF !important;
-        font-weight: 600 !important;
-        padding: 10px 14px !important;
+        font-weight: 700 !important;
+        font-size: 13px !important;
+        letter-spacing: 0.02em;
+        padding: 12px 16px !important;
+    }
+
+    .module table th a:link,
+    .module table th a:visited {
+        color: #0F172A !important;
+        font-weight: 600;
+    }
+
+    .module table th a:hover {
+        color: #00468C !important;
+    }
+
+    #recent-actions-module {
+        border-radius: 14px !important;
+        border: 1px solid #E2E8F0 !important;
+        background: #FFFFFF !important;
+    }
+
+    /* Responsif Mobile */
+    @media (max-width: 640px) {
+        .lf-admin-actions {
+            width: 100%;
+            flex-direction: column;
+        }
+        .lf-btn {
+            width: 100%;
+        }
     }
 </style>
 {% endblock %}
@@ -189,10 +318,13 @@
 <div class="lf-admin-wrapper">
     <div class="lf-admin-banner">
         <div>
+            <div class="lf-admin-badge">
+                <span class="lf-admin-badge-dot"></span>
+                <span>Moderasi Fasilkom UI</span>
+            </div>
             <h2>Ringkasan Operasional Lost &amp; Found</h2>
             <p>
-                Pantau laporan kehilangan, penemuan barang,
-                dan status pengembalian secara real-time.
+                Pantau laporan kehilangan, penemuan barang, dan status pengembalian secara real-time.
             </p>
         </div>
 
@@ -203,7 +335,7 @@
             </a>
 
             <a href="{% url 'admin:reports_barang_changelist' %}?duplikat=ya"
-               class="lf-btn lf-btn-outline">
+               class="lf-btn lf-btn-red-soft">
                 Cek Kandidat Duplikat
             </a>
 

@@ -1,41 +1,51 @@
-
 {% extends "reports/base.html" %}
 
-{% block title %}Beranda - Lost & Found Fasilkom{% endblock %}
+{% block title %}Beranda - Lost &amp; Found Fasilkom UI{% endblock %}
 
 {% block content %}
 
-<!-- Hero Section -->
-<section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm mb-8">
-    <div class="max-w-2xl mb-6">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-xs font-semibold mb-3">
-            <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
-            Pusat Informasi Kehilangan &amp; Penemuan
+<!-- Hero & Search Section -->
+<section class="relative bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-8 shadow-sm mb-8 overflow-hidden">
+    <!-- Aksen Dekoratif Halus Khas Fasilkom -->
+    <div class="absolute top-0 right-0 -mt-16 -mr-16 w-64 h-64 rounded-full bg-blue-50/70 blur-2xl pointer-events-none"></div>
+    <div class="absolute bottom-0 right-24 -mb-20 w-48 h-48 rounded-full bg-red-50/60 blur-2xl pointer-events-none"></div>
+
+    <div class="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 pb-6 mb-6 border-b border-slate-100">
+        <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/70 text-[#00468C] text-xs font-semibold mb-3">
+                <span class="w-2 h-2 rounded-full bg-[#C8102E]"></span>
+                Pusat Informasi Kehilangan &amp; Penemuan
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
+                Sistem Informasi Barang Hilang <span class="text-[#00468C]">Fasilkom</span> <span class="text-[#C8102E]">UI</span>
+            </h1>
+
+            <p class="text-sm text-slate-500 leading-relaxed">
+                Telusuri daftar barang hilang dan barang temuan di lingkungan kampus secara real-time, atau buat laporan baru agar segera ditemukan.
+            </p>
         </div>
 
-        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">
-            Temukan Kembali Barangmu yang Tertinggal
-        </h1>
-
-        <p class="text-sm text-slate-500 leading-relaxed">
-            Telusuri daftar barang hilang dan barang temuan di lingkungan Fasilkom UI, atau buat laporan baru.
-        </p>
-
-        {% if user.is_authenticated %}
-            <a href="{% url 'tambah_laporan' %}"
-               class="inline-flex mt-5 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
-                + Buat Laporan Baru
-            </a>
-        {% else %}
-            <a href="{% url 'login' %}"
-               class="inline-flex mt-5 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
-                Login untuk Melapor
-            </a>
-        {% endif %}
+        <div class="shrink-0">
+            {% if user.is_authenticated %}
+                <a href="{% url 'tambah_laporan' %}"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#C8102E] hover:bg-red-700 text-white text-sm font-semibold shadow-sm transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+                    </svg>
+                    <span>Buat Laporan Baru</span>
+                </a>
+            {% else %}
+                <a href="{% url 'login' %}"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#00468C] hover:bg-blue-900 text-white text-sm font-semibold shadow-sm transition">
+                    <span>Login SSO untuk Melapor</span>
+                </a>
+            {% endif %}
+        </div>
     </div>
 
     <!-- Form Pencarian dan Filter -->
-    <form method="GET" action="{% url 'home' %}" class="space-y-4">
+    <form method="GET" action="{% url 'home' %}" class="relative space-y-4">
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
 
@@ -52,7 +62,7 @@
                     name="q"
                     value="{{ search_query }}"
                     placeholder="Cari nama barang, ciri-ciri, atau lokasi..."
-                    class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition"
+                    class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00468C]/20 focus:border-[#00468C] transition"
                 >
             </div>
 
@@ -60,7 +70,7 @@
             <div class="md:col-span-3">
                 <select
                     name="jenis_laporan"
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00468C]/20 focus:border-[#00468C] transition"
                 >
                     <option value="">Semua Jenis Laporan</option>
                     <option value="hilang" {% if selected_jenis == 'hilang' %}selected{% endif %}>
@@ -76,7 +86,7 @@
             <div class="md:col-span-3">
                 <select
                     name="kategori"
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00468C]/20 focus:border-[#00468C] transition"
                 >
                     <option value="">Semua Kategori</option>
 
@@ -89,40 +99,43 @@
             </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
 
-            <!-- Quick Filter -->
+            <!-- Quick Filter Pills -->
             <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="text-slate-400 font-medium mr-1 hidden sm:inline">Filter cepat:</span>
 
                 <a href="{% url 'home' %}?q={{ search_query|urlencode }}&kategori={{ selected_kategori|urlencode }}"
-                   class="px-3 py-1.5 rounded-lg font-semibold border transition {% if not selected_jenis %}bg-slate-900 text-white border-slate-900{% else %}bg-white text-slate-600 border-slate-200 hover:border-slate-300{% endif %}">
+                   class="px-3.5 py-1.5 rounded-lg font-semibold border transition {% if not selected_jenis %}bg-slate-900 text-white border-slate-900 shadow-xs{% else %}bg-white text-slate-600 border-slate-200 hover:border-slate-300{% endif %}">
                     Semua
                 </a>
 
                 <a href="{% url 'home' %}?jenis_laporan=hilang&q={{ search_query|urlencode }}&kategori={{ selected_kategori|urlencode }}"
-                   class="px-3 py-1.5 rounded-lg font-semibold border transition {% if selected_jenis == 'hilang' %}bg-red-600 text-white border-red-600{% else %}bg-red-50/70 text-red-700 border-red-200 hover:bg-red-100{% endif %}">
+                   class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg font-semibold border transition {% if selected_jenis == 'hilang' %}bg-[#C8102E] text-white border-[#C8102E] shadow-xs{% else %}bg-red-50/70 text-[#C8102E] border-red-200 hover:bg-red-100{% endif %}">
+                    <span class="w-1.5 h-1.5 rounded-full {% if selected_jenis == 'hilang' %}bg-white{% else %}bg-[#C8102E]{% endif %}"></span>
                     Hilang
                 </a>
 
                 <a href="{% url 'home' %}?jenis_laporan=ditemukan&q={{ search_query|urlencode }}&kategori={{ selected_kategori|urlencode }}"
-                   class="px-3 py-1.5 rounded-lg font-semibold border transition {% if selected_jenis == 'ditemukan' %}bg-blue-600 text-white border-blue-600{% else %}bg-blue-50/70 text-blue-700 border-blue-200 hover:bg-blue-100{% endif %}">
+                   class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg font-semibold border transition {% if selected_jenis == 'ditemukan' %}bg-[#00468C] text-white border-[#00468C] shadow-xs{% else %}bg-blue-50/70 text-[#00468C] border-blue-200 hover:bg-blue-100{% endif %}">
+                    <span class="w-1.5 h-1.5 rounded-full {% if selected_jenis == 'ditemukan' %}bg-white{% else %}bg-[#00468C]{% endif %}"></span>
                     Ditemukan
                 </a>
-
             </div>
 
-            <div class="flex items-center gap-2">
-                <button type="submit"
-                        class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
-                    Cari &amp; Filter
-                </button>
-
+            <!-- Tombol Submit & Reset -->
+            <div class="flex items-center gap-2 self-end sm:self-auto">
                 {% if selected_jenis or selected_kategori or search_query %}
                     <a href="{% url 'home' %}"
                        class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
                         Reset
                     </a>
                 {% endif %}
+
+                <button type="submit"
+                        class="px-5 py-2 rounded-xl bg-[#00468C] hover:bg-blue-900 text-white text-xs font-semibold shadow-xs transition">
+                    Terapkan Filter
+                </button>
             </div>
 
         </div>
@@ -131,13 +144,15 @@
 
 <!-- Header Hasil -->
 <div class="flex items-center justify-between mb-5">
-    <h2 class="text-base sm:text-lg font-bold text-slate-900">
-        Daftar Laporan Terbaru
-
-        <span class="ml-2 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-200/70 text-slate-700">
+    <div class="flex items-center gap-2.5">
+        <div class="w-1 h-5 rounded-full bg-[#00468C]"></div>
+        <h2 class="text-base sm:text-lg font-bold text-slate-900">
+            Daftar Laporan Terbaru
+        </h2>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-[#00468C] border border-blue-200/70">
             {{ total_hasil }}
         </span>
-    </h2>
+    </div>
 </div>
 
 <!-- Grid Kartu Barang -->
@@ -147,7 +162,10 @@
 
         {% for item in barang %}
 
-            <article class="group bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-blue-300 transition flex flex-col">
+            <article class="group bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md {% if item.jenis_laporan == 'hilang' %}hover:border-red-300{% else %}hover:border-blue-300{% endif %} transition flex flex-col">
+
+                <!-- Garis Aksen Atas Tipis Sesuai Status -->
+                <div class="h-1 w-full {% if item.jenis_laporan == 'hilang' %}bg-[#C8102E]{% else %}bg-[#00468C]{% endif %}"></div>
 
                 <!-- Thumbnail -->
                 <a href="{% url 'detail_laporan' item.id %}"
@@ -160,26 +178,29 @@
                             class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
                         >
                     {% else %}
-                        <div class="w-full h-full flex flex-col items-center justify-center text-slate-400 bg-gradient-to-br from-slate-50 to-slate-100">
-                            <span class="text-xs font-medium">Tidak ada foto</span>
+                        <div class="w-full h-full flex flex-col items-center justify-center gap-1.5 text-slate-400 bg-gradient-to-br from-slate-50 to-slate-100/80">
+                            <svg class="w-7 h-7 text-slate-300" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
+                            </svg>
+                            <span class="text-[11px] font-medium">Tidak ada foto</span>
                         </div>
                     {% endif %}
 
                     <!-- Badge Jenis Laporan -->
                     <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
                         {% if item.jenis_laporan == 'hilang' %}
-                            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-red-600 text-white shadow-sm">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#C8102E] text-white shadow-sm">
                                 Hilang
                             </span>
                         {% else %}
-                            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-600 text-white shadow-sm">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#00468C] text-white shadow-sm">
                                 Ditemukan
                             </span>
                         {% endif %}
 
                         {% if item.sudah_dikembalikan %}
-                            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white/95 text-blue-700 border border-blue-200 shadow-sm">
-                                Sudah Dikembalikan
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white/95 text-[#00468C] border border-blue-200 shadow-sm">
+                                Dikembalikan
                             </span>
                         {% endif %}
                     </div>
@@ -189,24 +210,24 @@
                 <!-- Konten Kartu -->
                 <div class="p-5 flex-1 flex flex-col">
 
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#00468C] bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-100">
                             {{ item.get_kategori_display }}
                         </span>
 
-                        <span class="text-xs text-slate-400">
+                        <span class="text-xs text-slate-400 font-medium">
                             {{ item.tanggal_laporan|date:"d M Y" }}
                         </span>
                     </div>
 
                     <a href="{% url 'detail_laporan' item.id %}">
-                        <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-600 transition line-clamp-1 mb-1.5">
+                        <h3 class="text-base font-bold text-slate-900 group-hover:text-[#00468C] transition line-clamp-1 mb-1">
                             {{ item.nama }}
                         </h3>
                     </a>
 
                     <!-- Status Barang -->
-                    <p class="text-xs text-slate-500 mb-2">
+                    <p class="text-xs text-slate-500 mb-2.5">
                         Status:
                         <span class="font-semibold text-slate-700">
                             {{ item.get_status_barang_display }}
@@ -219,7 +240,7 @@
 
                     <!-- Lokasi -->
                     <div class="pt-3 border-t border-slate-100 flex items-center gap-1.5 text-xs font-medium text-slate-600">
-                        <svg class="w-4 h-4 text-red-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 text-[#C8102E] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
                         </svg>
@@ -231,14 +252,14 @@
                     <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2">
 
                         <a href="{% url 'detail_laporan' item.id %}"
-                           class="flex-1 text-center bg-slate-900 hover:bg-blue-600 text-white text-xs font-semibold py-2.5 rounded-xl transition">
+                           class="flex-1 text-center bg-slate-900 hover:bg-[#00468C] text-white text-xs font-semibold py-2.5 rounded-xl transition">
                             Lihat Detail
                         </a>
 
                         {% if user.is_authenticated and user == item.pemilik %}
 
                             <a href="{% url 'edit_laporan' item.id %}"
-                               class="px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-200 transition">
+                               class="px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#00468C] hover:border-blue-200 transition">
                                 Edit
                             </a>
 
@@ -248,7 +269,7 @@
                                 {% csrf_token %}
 
                                 <button type="submit"
-                                        class="px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-red-600 hover:bg-red-50 hover:border-red-200 transition">
+                                        class="px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-[#C8102E] hover:bg-red-50 hover:border-red-200 transition">
                                     Hapus
                                 </button>
                             </form>
@@ -266,9 +287,9 @@
 {% else %}
 
     <!-- Empty State -->
-    <div class="bg-white border border-slate-200 rounded-2xl p-12 text-center">
+    <div class="bg-white border border-slate-200 rounded-2xl p-12 text-center shadow-xs">
 
-        <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-4">
+        <div class="w-14 h-14 rounded-2xl bg-blue-50 text-[#00468C] border border-blue-100 flex items-center justify-center mx-auto mb-4">
             <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/>
             </svg>
@@ -282,23 +303,23 @@
             Belum ada laporan barang yang sesuai dengan kata kunci atau filter yang dipilih.
         </p>
 
-        <div class="flex items-center justify-center gap-3">
+        <div class="flex flex-wrap items-center justify-center gap-3">
 
             {% if selected_jenis or selected_kategori or search_query %}
                 <a href="{% url 'home' %}"
-                   class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+                   class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
                     Reset Pencarian
                 </a>
             {% endif %}
 
             {% if user.is_authenticated %}
                 <a href="{% url 'tambah_laporan' %}"
-                   class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition">
+                   class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#C8102E] hover:bg-red-700 transition">
                     + Buat Laporan Baru
                 </a>
             {% else %}
                 <a href="{% url 'login' %}"
-                   class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition">
+                   class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#00468C] hover:bg-blue-900 transition">
                     Login untuk Melapor
                 </a>
             {% endif %}
